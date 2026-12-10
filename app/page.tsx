@@ -1,16 +1,13 @@
 import Image from "next/image";
 import {
-  ArrowRight,
   ArrowUpRight,
   Award,
   BadgeCheck,
-  Building2,
-  CheckCircle2,
-  CircleCheck,
   Flame,
   HeartHandshake,
   Mail,
   MapPin,
+  MessageCircle,
   PackageCheck,
   Phone,
   ShieldCheck,
@@ -20,12 +17,28 @@ import {
 } from "lucide-react";
 import { EventsSection } from "@/components/EventsSection";
 import { FloatingContact } from "@/components/FloatingContact";
-import { HeroMosaicMotion } from "@/components/HeroMosaicMotion";
+import { HomeHero } from "@/components/HomeHero";
 import { ProductSection } from "@/components/ProductSection";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteShell";
-import { company, coreValues, events, products, stores } from "@/data/salagardenData";
-import { QuoteButton } from "@/components/QuoteButton";
+import { company, coreValues, events, stores } from "@/data/salagardenData";
+import danangPhoto1 from "@/public/media/danang/danang-1.jpg";
+import danangPhoto2 from "@/public/media/danang/danang-2.jpg";
+import danangPhoto3 from "@/public/media/danang/danang-3.jpg";
+import danangPhoto4 from "@/public/media/danang/danang-4.jpg";
+import danangPhoto5 from "@/public/media/danang/danang-5.jpg";
+import danangPhoto6 from "@/public/media/danang/danang-6.jpg";
+
+const danangWarehousePhotos = [
+  danangPhoto1,
+  danangPhoto2,
+  danangPhoto3,
+  danangPhoto4,
+  danangPhoto5,
+  danangPhoto6,
+];
+
+const eventYears = events.flatMap((event) => event.years);
 
 export default function Home() {
   const iconMap: Record<string, React.ReactNode> = {
@@ -39,122 +52,8 @@ export default function Home() {
     <>
       <SiteHeader />
       <main>
-        {/* Product-led opening: legal proof remains available below the catalog. */}
-        <section className="hero-section" id="trang-chu">
-          <div className="hero-pattern-overlay" />
-          <HeroMosaicMotion />
+        <HomeHero />
 
-          <div className="page-wrap hero-layout px-3 px-md-0">
-            <div className="hero-copy">
-              <div className="hero-sale-kicker hero-enter hero-enter-left">
-                <BadgeCheck aria-hidden="true" size={18} />
-                <span>PHÁO HOA Z121 CHÍNH HÃNG TẠI HUẾ &amp; ĐÀ NẴNG</span>
-              </div>
-
-              <h1 className="hero-enter hero-enter-left">
-                Pháo hoa Z121<br />
-                <span>cho ngày vui rực rỡ.</span>
-              </h1>
-
-              <p className="hero-intro hero-enter hero-enter-left">
-                Chọn pháo hoa chính hãng cho dịp sum họp, khai trương và sự kiện. Ghé cửa hàng tại Huế, Đà Nẵng hoặc liên hệ để được tư vấn.
-              </p>
-
-              <div className="hero-actions hero-enter hero-enter-left">
-                <a className="button button-gold hero-btn-primary" href="#san-pham">
-                  <span>Xem Sản Phẩm &amp; Giá Bán</span>
-                  <ArrowRight aria-hidden="true" size={17} />
-                </a>
-                <a className="button button-outline hero-btn-secondary" href="#bao-gia">
-                  <span>Nhận Tư Vấn &amp; Báo Giá</span>
-                  <ArrowUpRight aria-hidden="true" size={17} />
-                </a>
-              </div>
-
-              <div className="hero-assurance hero-enter hero-enter-left" aria-label="Thông tin mua hàng">
-                <span><CircleCheck aria-hidden="true" size={16} /> Giá bán niêm yết tại cửa hàng</span>
-                <span><CircleCheck aria-hidden="true" size={16} /> Đối chiếu tem QR Z121</span>
-                <span><CircleCheck aria-hidden="true" size={16} /> Hỗ trợ tại Huế &amp; Đà Nẵng</span>
-              </div>
-            </div>
-
-            <div className="hero-diamond-mosaic" data-hero-mosaic aria-label="Hình ảnh thực tế kho hàng và sự kiện">
-              <svg className="hero-diamond-outer-frame" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="heroDiamondAmber" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FFF3B0" />
-                    <stop offset="20%" stopColor="#D9B45B" />
-                    <stop offset="48%" stopColor="#A86216" />
-                    <stop offset="68%" stopColor="#F2C66D" />
-                    <stop offset="86%" stopColor="#FFF1A6" />
-                    <stop offset="100%" stopColor="#C58A2D" />
-                    <animate attributeName="x1" values="-35%; -10%; -35%" dur="5s" repeatCount="indefinite" />
-                    <animate attributeName="x2" values="65%; 110%; 65%" dur="5s" repeatCount="indefinite" />
-                  </linearGradient>
-                </defs>
-                <polygon points="50,1.2 98.8,50 50,98.8 1.2,50" />
-              </svg>
-              <figure className="hero-diamond hero-diamond-top">
-                <Image alt="Cơ sở kho hàng BQP SALAGARDEN" fill sizes="(max-width: 600px) 160px, 310px" src="/media/danang/danang-2.jpg" />
-              </figure>
-              <figure className="hero-diamond hero-diamond-right">
-                <Image alt="Sản phẩm và kho hàng tại cơ sở" fill sizes="(max-width: 600px) 160px, 310px" src="/media/hue/hue-1.jpg" />
-              </figure>
-              <figure className="hero-diamond hero-diamond-bottom">
-                <Image alt="Trình diễn pháo hoa thực tế" fill sizes="(max-width: 600px) 160px, 310px" src="/media/info/arts-university-2026.jpg" />
-              </figure>
-              <figure className="hero-diamond hero-diamond-left">
-                <Image alt="Sự kiện chào đón tân sinh viên" fill sizes="(max-width: 600px) 160px, 310px" src="/images/pdf-p9-17.png" />
-              </figure>
-              <div className="hero-diamond-seal" aria-hidden="true">
-                <Sparkles size={18} />
-                <span>HUẾ · ĐÀ NẴNG</span>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <section className="commerce-proof-strip" aria-label="Lý do chọn cửa hàng">
-          <div className="page-wrap commerce-proof-grid">
-            <div><BadgeCheck aria-hidden="true" size={21} /><span><strong>Z121 chính hãng</strong>Đối chiếu nhãn và tem tại điểm bán</span></div>
-            <div><PackageCheck aria-hidden="true" size={21} /><span><strong>Giá bán rõ ràng</strong>Xem giá lẻ trước khi liên hệ</span></div>
-            <div><Building2 aria-hidden="true" size={21} /><span><strong>02 cửa hàng</strong>Huế và Đà Nẵng</span></div>
-            <div><Phone aria-hidden="true" size={21} /><span><strong>Hotline tư vấn</strong>{company.phone}</span></div>
-          </div>
-        </section>
-
-        <section className="featured-products-strip" aria-labelledby="featured-products-title">
-          <div className="page-wrap">
-            <div className="featured-products-heading">
-              <div>
-                <span className="section-kicker">MẪU ĐƯỢC QUAN TÂM</span>
-                <h2 id="featured-products-title">Chọn nhanh sản phẩm Z121</h2>
-              </div>
-              <a href="#san-pham">Xem toàn bộ danh mục <ArrowRight aria-hidden="true" size={16} /></a>
-            </div>
-            <div className="featured-products-grid">
-              {products.filter((product) => product.category === "product").slice(0, 3).map((product) => (
-                <article className="featured-product-card" key={product.slug}>
-                  <a className="featured-product-image" href={`/san-pham/${product.slug}`}>
-                    <Image alt={product.imageAlt} fill sizes="(max-width: 700px) 80vw, 240px" src={product.image} />
-                  </a>
-                  <div className="featured-product-copy">
-                    <span>{product.cardNote}</span>
-                    <h3><a href={`/san-pham/${product.slug}`}>{product.name}</a></h3>
-                    <div className="featured-product-footer">
-                      <strong>{product.price}</strong>
-                      <QuoteButton slug={product.slug}>Báo giá</QuoteButton>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: GIỚI THIỆU, GIÁ TRỊ CỐT LÕI & HỒ SƠ PHÁP LÝ (Nền Trắng kem #FFFAF1) */}
-        {/* SECTION 2: Product catalog */}
         <ProductSection />
 
         <section className="intro-section section-pad" id="gioi-thieu">
@@ -286,8 +185,8 @@ export default function Home() {
             <div className="trust-item" data-scroll-reveal="up">
               <span className="trust-item-icon"><Star size={20} /></span>
               <span className="trust-item-copy">
-                <strong>5 sự kiện tiêu biểu</strong>
-                <small>Đại học Huế · 2025–2026</small>
+                <strong>Dự án tại {events.length} trường</strong>
+                <small>Đại học Huế · {Math.min(...eventYears)}–{Math.max(...eventYears)}</small>
               </span>
             </div>
           </div>
@@ -313,19 +212,19 @@ export default function Home() {
                 className="gallery-scroll-item"
                 data-scroll-reveal={i % 2 === 0 ? "scale" : "diagonal-right"}
                 data-reveal-sequence="image"
-                key={item.image + i}
+                key={item.venue}
               >
                 <div className="gallery-scroll-image">
                   <Image
-                    src={item.image}
-                    alt={item.title}
+                    src={item.gallery[0]}
+                    alt={item.galleryLabel ?? item.title}
                     fill
                     className="gallery-scroll-img"
                     sizes="280px"
                   />
                 </div>
                 <div className="gallery-scroll-caption">
-                  <strong>{item.title}</strong>
+                  <strong>{item.galleryLabel ?? item.title}</strong>
                   <span>{item.venue}</span>
                 </div>
               </div>
@@ -426,15 +325,15 @@ export default function Home() {
                 ))}
               </div>
               <div className="warehouse-location-column">
-                {[1, 2, 3, 4, 5, 6].map((index) => (
-                  <figure className="warehouse-shot" key={`danang-${index}`}>
+                {danangWarehousePhotos.map((photo, index) => (
+                  <figure className="warehouse-shot" key={photo.src}>
                     <Image
-                      alt={`Kho hàng cơ sở Đà Nẵng - hình ${index}`}
+                      alt={`Kho hàng cơ sở Đà Nẵng - hình ${index + 1}`}
                       fill
                       sizes="(max-width: 760px) 50vw, 180px"
-                      src={`/media/danang/danang-${index}.jpg`}
+                      src={photo}
                     />
-                    {index === 1 && <figcaption>Kho Đà Nẵng</figcaption>}
+                    {index === 0 && <figcaption>Kho Đà Nẵng</figcaption>}
                   </figure>
                 ))}
               </div>
@@ -442,103 +341,70 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SECTION 5: HỆ THỐNG CỬA HÀNG & FORM ĐẶT HÀNG NHANH (Nền Trắng kem #FFFAF1) */}
+        {/* SECTION 5: HỆ THỐNG CỬA HÀNG & FORM ĐẶT HÀNG NHANH */}
         <section className="contact-section section-pad" id="bao-gia">
           <div className="page-wrap contact-layout px-3 px-md-0">
             <header className="contact-heading" data-scroll-reveal="up">
-              <h2 className="section-title section-title-centered">Điểm Đến Chính Thức<br />Tại TP. Huế & TP. Đà Nẵng</h2>
-              <p>
-                Quý khách có thể đến hai cửa hàng để xem mẫu sản phẩm, đối chiếu tem QR Z121 và nhận tư vấn hoặc gọi điện để trao đổi phương án giao hàng.
-              </p>
+              <h2 className="section-title section-title-centered">Cửa hàng tại Huế &amp; Đà Nẵng</h2>
             </header>
 
-            {/* Cột trái: Hệ thống 2 cơ sở chính thức */}
-            <div className="contact-copy" data-scroll-reveal="left">
-              {/* 2 Flagship Store Cards */}
-              <div className="store-cards-grid">
+            <div className="contact-copy">
+              <ul aria-label="Địa chỉ cửa hàng" className="store-cards-grid">
                 {stores.map((store) => (
-                  <div className="store-card" data-scroll-reveal={store.number === "01" ? "diagonal-left" : "diagonal-right"} data-reveal-sequence="image" key={store.number}>
-                    <div className="store-card-image">
-                      <Image
-                        alt={store.name}
-                        fill
-                        sizes="(max-width: 760px) 100vw, 280px"
-                        src={store.image}
-                      />
-                    </div>
-                    <div className="store-card-top">
-                      <span className="store-pill">CƠ SỞ {store.number}</span>
-                      <span className="store-badge-type">{store.type}</span>
-                    </div>
-                    <h3>{store.name}</h3>
-                    <p className="store-address">
-                      <MapPin aria-hidden="true" size={17} />
-                      <span>{store.address}</span>
-                    </p>
-                    <div className="store-card-actions">
+                  <li className="store-card" key={store.number}>
+                    <div className="store-card-info">
+                      <h3>{store.city}</h3>
+                      <p className="store-name">{store.name}</p>
+                      <p className="store-address">
+                        <MapPin aria-hidden="true" size={17} />
+                        <span>{store.address}</span>
+                      </p>
                       <a
+                        aria-label={`Chỉ đường đến ${store.name} tại ${store.city} trên Google Maps`}
                         className="store-map-link"
                         href={store.mapLink}
                         rel="noopener noreferrer"
                         target="_blank"
                       >
-                        <span>Chỉ đường trên Google Maps</span>
-                        <ArrowUpRight size={15} />
+                        Chỉ đường <ArrowUpRight aria-hidden="true" size={16} />
                       </a>
                     </div>
-                  </div>
+                    <div className="store-card-image">
+                      <Image
+                        alt=""
+                        fill
+                        sizes="(max-width: 600px) 30vw, 220px"
+                        src={store.image}
+                      />
+                    </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              {/* Quick Contact Box */}
-              <div className="contact-direct-grid">
-                <div className="contact-box">
-                  <div className="contact-box-icon">
-                    <Phone size={22} />
-                  </div>
+              <section aria-labelledby="contact-support-title" className="contact-support">
+                <div className="contact-support-main">
                   <div>
-                    <span className="contact-box-label">HOTLINE / ZALO</span>
-                    <a className="contact-box-value" href={`tel:${company.phoneLink}`}>
-                      {company.phone}
+                    <h3 id="contact-support-title">Hotline tư vấn</h3>
+                    <a className="contact-support-phone" href={`tel:${company.phoneLink}`}>
+                      <Phone aria-hidden="true" size={18} /> {company.phone}
                     </a>
                   </div>
+                  <a className="contact-support-zalo" href={company.zaloLink} rel="noopener noreferrer" target="_blank">
+                    <MessageCircle aria-hidden="true" size={17} /> Nhắn Zalo
+                  </a>
                 </div>
-
-                <div className="contact-box">
-                  <div className="contact-box-icon">
-                    <Warehouse size={22} />
-                  </div>
-                  <div>
-                    <span className="contact-box-label">KHO CHUẨN AN TOÀN PCCC</span>
-                    <strong className="contact-box-value">500 m² · Huế & Đà Nẵng</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-email-card">
-                <Mail aria-hidden="true" size={18} />
-                <div>
-                  <span className="email-label">Email hỗ trợ dự án & báo giá số lượng lớn:</span>
-                  <a className="email-link" href={`mailto:${company.email}`}>
+                <div className="contact-support-email">
+                  <span><Mail aria-hidden="true" size={16} /> Email báo giá dự án và đơn số lượng lớn</span>
+                  <a href={`mailto:${company.email}`}>
                     {company.email}
                   </a>
                 </div>
-              </div>
+              </section>
 
-              <div className="contact-proof-pills">
-                <div className="proof-pill">
-                  <PackageCheck size={16} />
-                  <span>100% Chính Hãng Nhà Máy Z121</span>
-                </div>
-                <div className="proof-pill">
-                  <Building2 size={16} />
-                  <span>02 Điểm Bán Trực Tiếp Huế & Đà Nẵng</span>
-                </div>
-                <div className="proof-pill">
-                  <CheckCircle2 size={16} />
-                  <span>Xuất Hóa Đơn VAT Đầy Đủ</span>
-                </div>
-              </div>
+              <ul aria-label="Thông tin mua hàng" className="contact-store-facts">
+                <li><BadgeCheck aria-hidden="true" size={16} /> Chính hãng Z121, có hóa đơn VAT</li>
+                <li><Warehouse aria-hidden="true" size={16} /> Kho 500 m² đạt chuẩn PCCC tại Huế và Đà Nẵng</li>
+              </ul>
             </div>
 
             {/* Cột phải: Form Đặt Hàng & Báo Giá Trực Tuyến */}

@@ -1,0 +1,38 @@
+.quote-success-dialog {
+  inset: 0;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 32px);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  background: var(--cream-card);
+  box-shadow: var(--shadow-panel);
+  color: var(--ink);
+  text-align: center;
+}
+
+.quote-success-dialog::backdrop {
+  background: rgb(0 0 0 / 48%);
+}
+
+.quote-success-dialog .response-icon {
+  margin-inline: auto;
+}
+
+.quote-success-dialog h3 {
+  margin: 0;
+  color: var(--crimson);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.quote-success-dialog h3,
+.quote-success-dialog .response-copy {
+  text-wrap: balance;
+}
+
+.quote-success-dialog form {
+  margin-top: 24px;
+}

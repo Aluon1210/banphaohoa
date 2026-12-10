@@ -14,6 +14,29 @@ npm run dev
 Mở [http://localhost:3000](http://localhost:3000). Trang chi tiết sản phẩm có dạng
 `/san-pham/[slug]`; dữ liệu catalog nằm trong `data/salagardenData.ts`.
 
+## Kho ảnh sản phẩm
+
+Ảnh được phân loại theo từng sản phẩm trong `public/media/products/`:
+
+| Sản phẩm | Thư mục |
+| --- | --- |
+| Dàn VIP 100 | `dan-vip-100/` |
+| Dàn VIP 75 | `dan-vip-75/` |
+| Dàn VIP 50 | `dan-vip-50/` |
+| Giàn phun viên | `gian-phun-vien/` |
+| Giàn nhấp nháy | `gian-nhap-nhay/` |
+| Giàn phun hoa | `gian-phun-hoa/` |
+
+Mỗi thư mục có `anh-dai-dien.jpg` hoặc `anh-dai-dien.png` dùng trên website,
+`hinh-anh-*.jpg` là ảnh bổ sung, `thong-tin-*.jpg` là ảnh thông tin sản phẩm.
+Ảnh bổ sung được lưu để quản lý, chưa tự động hiển thị trên trang sản phẩm.
+Thêm ảnh vào đúng thư mục; khi đổi tên ảnh đại diện, cập nhật trường `image`
+của sản phẩm tương ứng trong `data/salagardenData.ts`.
+Ví dụ: `/media/products/dan-vip-100/anh-dai-dien.jpg`.
+Tên thư mục dùng chữ không dấu để đường dẫn dễ sử dụng. Ảnh trích xuất từ PDF
+trong `public/images/` được giữ lại làm nguồn; ảnh sản phẩm dùng trên website
+đã được gom vào kho riêng ở trên.
+
 ## Kiểm tra và triển khai
 
 ```bash
@@ -42,6 +65,12 @@ chính và `www` nếu sử dụng cả hai; cấu hình DNS/TLS không được
 `587` dùng `SMTP_SECURE=false`. Không đưa thông tin xác thực email vào mã nguồn
 hoặc Git.
 
-Biểu mẫu báo giá gửi yêu cầu đến máy chủ và chuyển tiếp qua email SMTP. Nếu email
-chưa cấu hình hoặc gửi thất bại, biểu mẫu sẽ thông báo lỗi và hướng dẫn khách hàng
-gọi hotline hoặc nhắn Zalo.
+Để nhận thông báo yêu cầu báo giá/tư vấn qua Zalo Bot, cấu hình `ZALO_BOT_TOKEN`
+và `ZALO_CHAT_ID` trong môi trường runtime hoặc `.env.local` khi phát triển.
+Không đưa token vào mã nguồn hoặc Git. Nếu website chạy trên VPS, cần khai báo
+hai biến này trên VPS và khởi động lại ứng dụng sau khi đổi cấu hình.
+
+Biểu mẫu gửi email trước, sau đó gửi thông báo Zalo. Nếu Zalo chưa cấu hình hoặc
+gửi thất bại, email vẫn được gửi và website sẽ báo rõ tình trạng gửi Zalo để
+tránh khách gửi lại yêu cầu chỉ vì thông báo bot lỗi. Tin nhắn được gửi theo API
+`sendMessage` của Zalo Bot.

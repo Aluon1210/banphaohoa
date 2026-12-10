@@ -29,12 +29,12 @@ The company states it distributes genuine Z121 fireworks and designs shows from 
 
 ## Operating Context
 
-Visitors read on a phone or laptop, often before Tết, a wedding, an opening, or a campus event. They compare products, check that the seller is a registered company, then call Zalo `0395 952 325` or submit a quote request. The quote form confirms on screen and shows the hotline; it does not send mail or hit an API. Stores: CM2-22 Lê Đức Anh, KĐT EcoGarden, TP. Huế (Cửa hàng pháo hoa số 3) and 405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng (Cửa hàng pháo hoa số 50). Email: canhosalagarden@gmail.com.
+Visitors read on a phone or laptop, often before Tết, a wedding, an opening, or a campus event. They compare products, check that the seller is a registered company, then call Zalo `0395 952 325` or submit a quote request. The quote form sends requests by SMTP email and Zalo Bot and confirms on screen. Stores: CM2-22 Lê Đức Anh, KĐT EcoGarden, TP. Huế (Cửa hàng pháo hoa số 3) and 405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng (Cửa hàng pháo hoa số 50). Email: canhosalagarden@gmail.com.
 
 ## Capabilities and Constraints
 
 - Routes: home and `/san-pham/[slug]` for the six catalog entries named in the brief.
-- Quote form: required name and phone/Zalo, product dropdown kept in sync when a visitor chooses “Nhận Báo Giá”, note for quantity and delivery address. On submit, an on-screen confirmation plus hotline `0395 952 325`. No backend.
+- Quote form: required name and phone/Zalo, product dropdown kept in sync when a visitor chooses “Nhận Báo Giá”, note for quantity and delivery address. On submit, sends the request to configured SMTP email and Zalo Bot, then shows an on-screen confirmation plus hotline `0395 952 325`.
 - Do not invent burn times, burst heights, prices, or permit numbers that are not on the product label or in the capability profile.
 - Do not use military insignia as decoration. “Bộ Quốc phòng” and “Z121” stay as factual names.
 - Imagery comes from `app/HSNL - SALAGARDEN.pdf` when an image can be extracted; otherwise a brand frame, not a fake photograph.

@@ -1,15 +1,22 @@
+import danangStorePhoto from "@/public/media/danang/danang-4.jpg";
+
 export type ProductType = "phun-vien" | "nhap-nhay" | "phun-hoa";
 
 export type CatalogItem = {
   slug: string;
   name: string;
-  category: "product" | "service";
+  category: "product" | "combo" | "service";
   productType?: ProductType;
   description: string;
   image: string;
   imageAlt: string;
+  gallery?: string[];
+  video?: string;
   cardNote: string;
   tags: string[];
+  salePercent?: number;
+  originalPrice?: string;
+  salePrice?: string;
   specifications: { label: string; value: string }[];
   highlights: string[];
   legalNotes: string[];
@@ -49,15 +56,24 @@ export const company = {
 export const products: CatalogItem[] = [
   {
     slug: "gian-phun-vien-100-vip",
-    name: "Giàn Phun Viên 100 VIP",
+    name: "Giàn Phun Viên VIP 100",
     category: "product",
     productType: "phun-vien",
     description:
       "Giàn phun viên 100 ống phóng với hiệu ứng tầm cao rực rỡ, đóng gói trong hộp quà đỏ sang trọng. Phù hợp cho dịp sum họp gia đình, Tết và khai trương.",
-    image: "/images/pdf-p7-9.png",
-    imageAlt: "Hộp quà pháo hoa Z121 màu đỏ 100 VIP từ hồ sơ năng lực SALAGARDEN",
+    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
+    imageAlt: "Giàn phun viên VIP 100 chính hãng Z121 với nhãn hộp quà 100",
+    gallery: [
+      "/media/products/dan-vip-100/hinh-anh-04.jpg",
+      "/media/products/dan-vip-100/hinh-anh-05.jpg",
+      "/media/products/dan-vip-100/hinh-anh-07.jpg",
+    ],
+    video: "/media/products/dan-vip-100/video.mp4",
     cardNote: "100 Ống Phóng · Hộp Quà Đỏ VIP",
     price: "1.800.000đ",
+    salePercent: 8,
+    originalPrice: "2.000.000đ",
+    salePrice: "1.800.000đ",
     tags: ["100 Ống Phóng", "Hộp Quà Đỏ VIP"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (GAET)" },
@@ -81,15 +97,23 @@ export const products: CatalogItem[] = [
   },
   {
     slug: "gian-phun-vien-75-vip",
-    name: "Giàn Phun Viên 75 VIP",
+    name: "Giàn Phun Viên VIP 75",
     category: "product",
     productType: "phun-vien",
     description:
       "Giàn phun viên 75 ống phóng tạo chùm tia vàng kim và đa sắc, phù hợp cho dịp lễ Tết, tiệc mừng và những khoảnh khắc sum vầy.",
-    image: "/images/pdf-p7-4.png",
-    imageAlt: "Giàn phun viên VIP 75 ống phóng chính hãng Z121 trong hồ sơ sản phẩm",
+    image: "/media/products/dan-vip-75/anh-dai-dien.jpg",
+    imageAlt: "Giàn phun viên VIP 75 chính hãng Z121 với nhãn hộp quà 75",
+    gallery: [
+      "/media/products/dan-vip-75/hinh-anh-06.jpg",
+      "/media/products/dan-vip-75/hinh-anh-08.jpg",
+    ],
+    video: "/media/products/dan-vip-75/video.mp4",
     cardNote: "75 Ống Phóng · Vàng Kim & Đa Sắc",
     price: "1.400.000đ",
+    salePercent: 10,
+    originalPrice: "1.600.000đ",
+    salePrice: "1.400.000đ",
     tags: ["75 Ống Phóng", "Vàng Kim & Đa Sắc"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (GAET)" },
@@ -113,15 +137,20 @@ export const products: CatalogItem[] = [
   },
   {
     slug: "gian-phun-vien-50-vip",
-    name: "Giàn Phun Viên 50 VIP",
+    name: "Giàn Phun Viên VIP 50",
     category: "product",
     productType: "phun-vien",
     description:
       "50 ống phóng với hiệu ứng bung chùm liên tục, tạo không khí hân hoan, ấm áp cho các bữa tiệc gia đình, ngày Tết cổ truyền, liên hoan tân gia và mừng khai trương hồng phát.",
-    image: "/images/pdf-p7-8.png",
-    imageAlt: "Giàn phun viên VIP 50 ống phóng Z121 từ hồ sơ năng lực SALAGARDEN",
+    image: "/media/products/dan-vip-50/anh-dai-dien.jpg",
+    imageAlt: "Giàn phun viên VIP 50 chính hãng Z121 với nhãn hộp quà 50",
+    gallery: ["/media/products/dan-vip-50/hinh-anh-11.jpg"],
+    video: "/media/products/dan-vip-50/video.mp4",
     cardNote: "50 Ống Phóng · Chùm Sáng Liên Tục",
     price: "900.000đ",
+    salePercent: 8,
+    originalPrice: "1.000.000đ",
+    salePrice: "900.000đ",
     tags: ["50 Ống Phóng", "Bung Chùm Liên Tục"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (GAET)" },
@@ -144,15 +173,24 @@ export const products: CatalogItem[] = [
   },
   {
     slug: "gian-phun-vien-zpyro",
-    name: "Giàn Phun Viên ZPYRO",
+    name: "Giàn Phun Viên",
     category: "product",
     productType: "phun-vien",
     description:
       "Giàn phun viên ZPYRO của Nhà máy Z121. Vui lòng đối chiếu nhãn sản phẩm để biết quy cách và hướng dẫn sử dụng.",
-    image: "/images/pdf-p7-6.png",
+    image: "/media/products/gian-phun-vien/anh-dai-dien.png",
     imageAlt: "Sản phẩm giàn phun viên ZPYRO của Nhà máy Z121",
+    gallery: [
+      "/media/products/gian-phun-vien/hinh-anh-02.jpg",
+      "/media/products/gian-phun-vien/hinh-anh-09.jpg",
+      "/media/products/gian-phun-vien/thong-tin-13.jpg",
+    ],
+    video: "/media/products/gian-phun-vien/Phun%20Vien.mp4",
     cardNote: "ZPYRO Fountain · Phun Viên",
     price: "390.000đ",
+    salePercent: 10,
+    originalPrice: "433.333đ",
+    salePrice: "390.000đ",
     tags: ["ZPYRO", "Phun Viên"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (Dòng ZPYRO)" },
@@ -175,15 +213,24 @@ export const products: CatalogItem[] = [
   },
   {
     slug: "gian-phun-vien-nhap-nhay",
-    name: "Giàn Nhấp Nháy ZPYRO",
+    name: "Giàn Nhấp Nháy",
     category: "product",
     productType: "nhap-nhay",
     description:
       "Sản phẩm ZPYRO của Nhà máy Z121 với hiệu ứng nhấp nháy lấp lánh, tạo điểm nhấn cho không gian sự kiện.",
-    image: "/images/pdf-p7-7.png",
+    image: "/media/products/gian-nhap-nhay/anh-dai-dien.png",
     imageAlt: "Sản phẩm giàn phun viên nhấp nháy ZPYRO của Nhà máy Z121",
+    gallery: [
+      "/media/products/gian-nhap-nhay/hinh-anh-03.jpg",
+      "/media/products/gian-nhap-nhay/hinh-anh-10.jpg",
+      "/media/products/gian-nhap-nhay/thong-tin-14.jpg",
+    ],
+    video: "/media/products/gian-nhap-nhay/nhapnhay.mp4",
     cardNote: "ZPYRO · Hiệu Ứng Nhấp Nháy Ánh Sao",
     price: "390.000đ",
+    salePercent: 8,
+    originalPrice: "450.000đ",
+    salePrice: "390.000đ",
     tags: ["ZPYRO", "Hiệu Ứng Nhấp Nháy"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (Dòng ZPYRO)" },
@@ -206,15 +253,23 @@ export const products: CatalogItem[] = [
   },
   {
     slug: "gian-phun-hoa",
-    name: "Giàn Phun Hoa (ZPYRO Fountain)",
+    name: "Giàn Phun Hoa",
     category: "product",
     productType: "phun-hoa",
     description:
       "Giàn phun hoa ZPYRO Fountain tạo tia sáng bạc và vàng ở tầm gần, phù hợp làm điểm nhấn cho sân khấu, tiệc cưới và sự kiện.",
-    image: "/images/pdf-p7-5.png",
+    image: "/media/products/gian-phun-hoa/anh-dai-dien.png",
     imageAlt: "Sản phẩm giàn phun hoa ZPYRO Fountain trong ảnh hồ sơ năng lực SALAGARDEN",
+    gallery: [
+      "/media/products/gian-phun-hoa/hinh-anh-01.jpg",
+      "/media/products/gian-phun-hoa/thong-tin-12.jpg",
+    ],
+    video: "/media/products/gian-phun-hoa/phunhoa.mp4",
     cardNote: "ZPYRO Fountain · Đài Hoa Sân Khấu",
     price: "390.000đ",
+    salePercent: 10,
+    originalPrice: "750.000đ",
+    salePrice: "650.000đ",
     tags: ["Đài Phun Hoa", "Tia Sáng Bạc & Vàng"],
     specifications: [
       { label: "Nhà sản xuất", value: "Nhà máy Z121 – Bộ Quốc phòng (Dòng ZPYRO)" },
@@ -232,6 +287,159 @@ export const products: CatalogItem[] = [
     legalNotes: [
       "Đối chiếu thông tin sản phẩm, nhãn và chứng từ tại điểm bán trước khi mua.",
       "Việc mua và sử dụng cần tuân thủ Nghị định 137/2020/NĐ-CP và quy định hiện hành.",
+      "Thông tin doanh nghiệp: MST 0402356447.",
+    ],
+  },
+  {
+    slug: "combo-khoi-dau-ruc-ro",
+    name: "Combo 1: Khởi Đầu Rực Rỡ",
+    category: "combo",
+    description:
+      "Gói kết hợp Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 1.600.000đ, ưu đãi còn 1.430.000đ.",
+    image: "/media/products/gian-phun-vien/anh-dai-dien.png",
+    imageAlt: "Ảnh đại diện Giàn Phun Viên, một sản phẩm trong Combo Khởi Đầu Rực Rỡ",
+    cardNote: "3 sản phẩm · Phun Viên, Nhấp Nháy, Phun Hoa",
+    originalPrice: "1.600.000đ",
+    salePrice: "1.430.000đ",
+    tags: ["Combo tiết kiệm", "3 sản phẩm"],
+    specifications: [
+      { label: "Phun Viên", value: "1 sản phẩm" },
+      { label: "Nhấp Nháy", value: "1 sản phẩm" },
+      { label: "Phun Hoa", value: "1 sản phẩm" },
+      { label: "Giá niêm yết", value: "1.600.000đ" },
+      { label: "Giá ưu đãi", value: "1.430.000đ" },
+    ],
+    highlights: [
+      "Gồm 1 Phun Viên, 1 Nhấp Nháy và 1 Phun Hoa.",
+      "Giá niêm yết 1.600.000đ, giá ưu đãi 1.430.000đ.",
+    ],
+    legalNotes: [
+      "Đối chiếu thông tin, nhãn và chứng từ của từng sản phẩm tại điểm bán trước khi mua.",
+      "Việc mua và sử dụng cần tuân thủ quy định hiện hành và hướng dẫn trên nhãn sản phẩm.",
+      "Thông tin doanh nghiệp: MST 0402356447.",
+    ],
+  },
+  {
+    slug: "combo-gia-dinh-hanh-phuc",
+    name: "Combo 2: Gia Đình Hạnh Phúc",
+    category: "combo",
+    description:
+      "Gói kết hợp VIP 50, Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 2.600.000đ, ưu đãi còn 2.230.000đ.",
+    image: "/media/products/dan-vip-50/anh-dai-dien.jpg",
+    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 50, một sản phẩm trong Combo Gia Đình Hạnh Phúc",
+    cardNote: "4 sản phẩm · VIP 50 và 3 hiệu ứng",
+    originalPrice: "2.600.000đ",
+    salePrice: "2.230.000đ",
+    tags: ["Combo tiết kiệm", "4 sản phẩm"],
+    specifications: [
+      { label: "VIP 50", value: "1 sản phẩm" },
+      { label: "Phun Viên", value: "1 sản phẩm" },
+      { label: "Nhấp Nháy", value: "1 sản phẩm" },
+      { label: "Phun Hoa", value: "1 sản phẩm" },
+      { label: "Giá niêm yết", value: "2.600.000đ" },
+      { label: "Giá ưu đãi", value: "2.230.000đ" },
+    ],
+    highlights: [
+      "Gồm 1 VIP 50, 1 Phun Viên, 1 Nhấp Nháy và 1 Phun Hoa.",
+      "Giá niêm yết 2.600.000đ, giá ưu đãi 2.230.000đ.",
+    ],
+    legalNotes: [
+      "Đối chiếu thông tin, nhãn và chứng từ của từng sản phẩm tại điểm bán trước khi mua.",
+      "Việc mua và sử dụng cần tuân thủ quy định hiện hành và hướng dẫn trên nhãn sản phẩm.",
+      "Thông tin doanh nghiệp: MST 0402356447.",
+    ],
+  },
+  {
+    slug: "combo-khoanh-khac-an-tuong",
+    name: "Combo 3: Khoảnh Khắc Ấn Tượng",
+    category: "combo",
+    description:
+      "Gói kết hợp VIP 75, VIP 50, Phun Viên và Nhấp Nháy. Giá niêm yết 3.400.000đ, ưu đãi còn 2.890.000đ.",
+    image: "/media/products/dan-vip-75/anh-dai-dien.jpg",
+    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 75, một sản phẩm trong Combo Khoảnh Khắc Ấn Tượng",
+    cardNote: "4 sản phẩm · VIP 75 và VIP 50",
+    originalPrice: "3.400.000đ",
+    salePrice: "2.890.000đ",
+    tags: ["Combo tiết kiệm", "4 sản phẩm"],
+    specifications: [
+      { label: "VIP 75", value: "1 sản phẩm" },
+      { label: "VIP 50", value: "1 sản phẩm" },
+      { label: "Phun Viên", value: "1 sản phẩm" },
+      { label: "Nhấp Nháy", value: "1 sản phẩm" },
+      { label: "Giá niêm yết", value: "3.400.000đ" },
+      { label: "Giá ưu đãi", value: "2.890.000đ" },
+    ],
+    highlights: [
+      "Gồm 1 VIP 75, 1 VIP 50, 1 Phun Viên và 1 Nhấp Nháy.",
+      "Giá niêm yết 3.400.000đ, giá ưu đãi 2.890.000đ.",
+    ],
+    legalNotes: [
+      "Đối chiếu thông tin, nhãn và chứng từ của từng sản phẩm tại điểm bán trước khi mua.",
+      "Việc mua và sử dụng cần tuân thủ quy định hiện hành và hướng dẫn trên nhãn sản phẩm.",
+      "Thông tin doanh nghiệp: MST 0402356447.",
+    ],
+  },
+  {
+    slug: "combo-dang-cap-thuong-hang",
+    name: "Combo 4: Đẳng Cấp Thượng Hạng",
+    category: "combo",
+    description:
+      "Gói kết hợp VIP 100, VIP 75, VIP 50, Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 6.100.000đ, ưu đãi còn 5.340.000đ.",
+    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
+    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 100, một sản phẩm trong Combo Đẳng Cấp Thượng Hạng",
+    cardNote: "6 sản phẩm · VIP 100, VIP 75, VIP 50",
+    originalPrice: "6.100.000đ",
+    salePrice: "5.340.000đ",
+    tags: ["Combo tiết kiệm", "6 sản phẩm"],
+    specifications: [
+      { label: "VIP 100", value: "1 sản phẩm" },
+      { label: "VIP 75", value: "1 sản phẩm" },
+      { label: "VIP 50", value: "1 sản phẩm" },
+      { label: "Phun Viên", value: "1 sản phẩm" },
+      { label: "Nhấp Nháy", value: "1 sản phẩm" },
+      { label: "Phun Hoa", value: "1 sản phẩm" },
+      { label: "Giá niêm yết", value: "6.100.000đ" },
+      { label: "Giá ưu đãi", value: "5.340.000đ" },
+    ],
+    highlights: [
+      "Gồm 1 VIP 100, 1 VIP 75, 1 VIP 50, 1 Phun Viên, 1 Nhấp Nháy và 1 Phun Hoa.",
+      "Giá niêm yết 6.100.000đ, giá ưu đãi 5.340.000đ.",
+    ],
+    legalNotes: [
+      "Đối chiếu thông tin, nhãn và chứng từ của từng sản phẩm tại điểm bán trước khi mua.",
+      "Việc mua và sử dụng cần tuân thủ quy định hiện hành và hướng dẫn trên nhãn sản phẩm.",
+      "Thông tin doanh nghiệp: MST 0402356447.",
+    ],
+  },
+  {
+    slug: "combo-dai-tiec-ruc-ro",
+    name: "Combo 5: Đại Tiệc Rực Rỡ",
+    category: "combo",
+    description:
+      "Gói kết hợp VIP 100, VIP 75, VIP 50, Nhấp Nháy, Phun Viên và Phun Hoa. Giá niêm yết 10.200.000đ, ưu đãi còn 8.860.000đ.",
+    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
+    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 100, một sản phẩm trong Combo Đại Tiệc Rực Rỡ",
+    cardNote: "11 sản phẩm · VIP 100, VIP 75, VIP 50",
+    originalPrice: "10.200.000đ",
+    salePrice: "8.860.000đ",
+    tags: ["Combo tiết kiệm", "11 sản phẩm"],
+    specifications: [
+      { label: "VIP 100", value: "1 sản phẩm" },
+      { label: "VIP 75", value: "2 sản phẩm" },
+      { label: "VIP 50", value: "2 sản phẩm" },
+      { label: "Nhấp Nháy", value: "2 sản phẩm" },
+      { label: "Phun Viên", value: "2 sản phẩm" },
+      { label: "Phun Hoa", value: "2 sản phẩm" },
+      { label: "Giá niêm yết", value: "10.200.000đ" },
+      { label: "Giá ưu đãi", value: "8.860.000đ" },
+    ],
+    highlights: [
+      "Gồm 1 VIP 100, 2 VIP 75, 2 VIP 50, 2 Nhấp Nháy, 2 Phun Viên và 2 Phun Hoa.",
+      "Giá niêm yết 10.200.000đ, giá ưu đãi 8.860.000đ.",
+    ],
+    legalNotes: [
+      "Đối chiếu thông tin, nhãn và chứng từ của từng sản phẩm tại điểm bán trước khi mua.",
+      "Việc mua và sử dụng cần tuân thủ quy định hiện hành và hướng dẫn trên nhãn sản phẩm.",
       "Thông tin doanh nghiệp: MST 0402356447.",
     ],
   },
@@ -266,39 +474,36 @@ export const products: CatalogItem[] = [
 
 export const events = [
   {
-    date: "15/11/2026",
-    title: "Ngày Hội Chào Đón Tân Sinh Viên 2026",
+    years: [2025, 2026],
+    title: "Ngày hội chào đón tân sinh viên",
     venue: "Trường Đại học Nghệ thuật – Đại học Huế",
-    highlight: "Màn trình diễn pháo hoa khép lại Ngày Hội Chào Đón Tân Sinh Viên 2026.",
-    image: "/media/info/arts-university-2026.jpg",
+    mobileVenue: "Đại học Nghệ thuật Huế",
+    highlight: "Màn trình diễn pháo hoa khép lại ngày hội chào đón tân sinh viên năm 2026.",
+    gallery: ["/media/info/arts-university-2026.jpg", "/images/pdf-p10-2.png", "/images/pdf-p10-5.png"],
   },
   {
-    date: "26/09/2026",
-    title: "Sự Kiện Chào Đón Tân Sinh Viên Trường Đại Học Nông Lâm",
+    years: [2024, 2025, 2026],
+    title: "Sự kiện chào đón tân sinh viên",
     venue: "Trường Đại học Nông Lâm – Đại học Huế",
+    mobileVenue: "Đại học Nông Lâm Huế",
     highlight: "Hiệu ứng chùm tia đa sắc hòa cùng âm nhạc sôi động, tiếp lửa nhiệt huyết tuổi trẻ.",
-    image: "/media/info/nonglam-event-1.jpg",
+    gallery: ["/media/info/nonglam-event-1.jpg", "/media/info/nonglam-event-2.jpg", "/media/info/nonglam-event-2025.jpg"],
   },
   {
-    date: "21/03/2026",
-    title: "Sự Kiện Chào Đón Tân Sinh Viên Đại Học Khoa Học",
+    years: [2024, 2025, 2026],
+    title: "Sự kiện chào đón tân sinh viên",
     venue: "Trường Đại học Khoa học – Đại học Huế",
+    mobileVenue: "Đại học Khoa học Huế",
     highlight: "Màn trình diễn pháo hoa rực rỡ chào mừng ngày hội tân sinh viên tại Đại học Khoa học.",
-    image: "/media/info/science-event-2026.jpg",
+    gallery: ["/media/info/science-event-2026.jpg", "/media/info/science-event-2025.jpg", "/images/pdf-p9-24.png", "/images/pdf-p9-27.png"],
   },
   {
-    date: "23/10/2025",
-    title: "Ngày Hội Chào Đón Tân Sinh Viên K23",
+    years: [2026],
+    title: "Sự kiện chào đón tân sinh viên",
     venue: "Trường Đại học Ngoại ngữ – Đại học Huế",
-    highlight: "Khoảnh khắc khai màn rực rỡ với dòng pháo hoa ZPYRO ánh sao lung linh huyền ảo.",
-    image: "/media/info/foreign-language-certificate.jpg",
-  },
-  {
-    date: "19/10/2025",
-    title: "Chào Đón TSV K49 & Học Sinh Khối 10",
-    venue: "Trường THPT Chuyên Khoa học Huế",
-    highlight: "Món quà tinh thần ý nghĩa tiếp sức cho các thế hệ học sinh sinh viên xuất sắc bước vào năm học mới.",
-    image: "/media/info/nonglam-event-2025-2.jpg",
+    mobileVenue: "Đại học Ngoại ngữ Huế",
+    galleryLabel: "Tư liệu sự kiện năm 2025",
+    gallery: ["/media/info/foreign-language-certificate.jpg", "/images/pdf-p8-4.png", "/images/pdf-p8-5.png"],
   },
 ];
 
@@ -307,7 +512,7 @@ export const stores = [
     number: "01",
     name: "Cửa hàng Pháo hoa Số 3",
     address: "CM2-22 Lê Đức Anh, KĐT EcoGarden, TP. Huế",
-    type: "Cửa hàng Pháo hoa tại TP. Huế",
+    city: "Huế",
     mapLink: "https://maps.google.com/?q=EcoGarden+Hue",
     image: "/media/hue/hue-1.jpg",
   },
@@ -315,9 +520,9 @@ export const stores = [
     number: "02",
     name: "Cửa hàng Pháo hoa Số 50",
     address: "405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng",
-    type: "Cửa hàng Pháo hoa tại TP. Đà Nẵng",
+    city: "Đà Nẵng",
     mapLink: "https://maps.google.com/?q=405+Le+Van+Hien+Da+Nang",
-    image: "/media/danang/danang-4.jpg",
+    image: danangStorePhoto,
   },
 ];
 

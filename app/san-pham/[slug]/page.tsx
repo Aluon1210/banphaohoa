@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   ChevronRight,
   Flame,
   Phone,
@@ -13,6 +11,7 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FloatingContact } from "@/components/FloatingContact";
+import { ProductGallery } from "@/components/ProductGallery";
 import { ProductControls } from "@/components/ProductControls";
 import { ProductInformation, ProductTrustMarks } from "@/components/ProductInformation";
 import { SiteFooter, SiteHeader } from "@/components/SiteShell";
@@ -83,26 +82,7 @@ async function ProductContent({ params }: ProductPageProps) {
         <section className="product-detail page-wrap">
           {/* Cột trái: Khung trưng bày aspect-square nền #970019 viền #D9B45B + Badge + 3 Ô cam kết */}
           <div className="product-display" data-scroll-reveal="clip-left">
-            <div className="product-display-image">
-              <Image
-                alt={product.imageAlt}
-                className="detail-image"
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, 42vw"
-                src={product.image}
-              />
-              <div className="product-display-overlay" />
-              <div className="genuine-badge">
-                <BadgeCheck aria-hidden="true" size={17} />
-                <span>{isService ? "DỊCH VỤ SỰ KIỆN CHUYÊN NGHIỆP" : "CHÍNH HÃNG Z121 — BỘ QUỐC PHÒNG"}</span>
-              </div>
-              <span aria-hidden="true" className="image-corner-label">
-                BQP SALAGARDEN · Z121
-              </span>
-            </div>
-
-            {/* 3 Ô cam kết: Tem QR Z121, Hóa đơn đầy đủ, Giao toàn quốc */}
+            <ProductGallery item={product} service={isService} />
             <ProductTrustMarks service={isService} />
           </div>
 
@@ -129,8 +109,13 @@ async function ProductContent({ params }: ProductPageProps) {
               <p className="price-value">
                 {isService
                   ? "Khảo sát thực địa & Báo giá tối ưu"
-                  : product.price || "Liên Hệ Báo Giá Chiết Khấu Ưu Đãi"}
+                  : product.salePrice || product.price || "Liên Hệ Báo Giá Chiết Khấu Ưu Đãi"}
               </p>
+              {!isService && product.originalPrice && (
+                <span className="price-original-value">
+                  Giá gốc: <del>{product.originalPrice}</del>
+                </span>
+              )}
             </div>
 
             {!isService && (

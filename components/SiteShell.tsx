@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { company, stores } from "@/data/salagardenData";
@@ -13,11 +14,48 @@ const navigation = [
 ];
 
 export function SiteHeader() {
+  const [activeNavigation, setActiveNavigation] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncActiveNavigation = () => {
+      const currentHash = window.location.hash;
+      const matchingItem = navigation.find((item) => item.href.endsWith(currentHash));
+
+      setActiveNavigation((current) => {
+        const currentItem = navigation.find((item) => item.label === current);
+        return currentItem?.href.endsWith(currentHash)
+          ? current
+          : matchingItem?.label ?? null;
+      });
+    };
+
+    syncActiveNavigation();
+    window.addEventListener("hashchange", syncActiveNavigation);
+    window.addEventListener("popstate", syncActiveNavigation);
+
+    return () => {
+      window.removeEventListener("hashchange", syncActiveNavigation);
+      window.removeEventListener("popstate", syncActiveNavigation);
+    };
+  }, []);
+
   return (
     <header className="site-header">
       <div className="commerce-topbar">
         <div className="page-wrap commerce-topbar-inner">
-          <span><ShieldCheck aria-hidden="true" size={14} /> Pháo hoa Z121 chính hãng - hỗ trợ tại Huế &amp; Đà Nẵng</span>
+          <div aria-label="Địa chỉ cửa hàng" className="commerce-topbar-stores">
+            {stores.map((store) => (
+              <a
+                href={store.mapLink}
+                key={store.number}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <MapPin aria-hidden="true" size={13} />
+                <span>{store.address}</span>
+              </a>
+            ))}
+          </div>
           <a href={`tel:${company.phoneLink}`}><Phone aria-hidden="true" size={14} /> Hotline / Zalo: {company.phone}</a>
         </div>
       </div>
@@ -32,7 +70,12 @@ export function SiteHeader() {
 
         <nav aria-label="Điều hướng chính" className="desktop-nav">
           {navigation.map((item) => (
-            <Link href={item.href} key={item.label}>
+            <Link
+              aria-current={activeNavigation === item.label ? "location" : undefined}
+              href={item.href}
+              key={item.label}
+              onClick={() => setActiveNavigation(item.label)}
+            >
               {item.label}
             </Link>
           ))}
@@ -63,7 +106,12 @@ export function SiteHeader() {
               <ArrowUpRight aria-hidden="true" size={15} />
             </Link>
             {navigation.map((item) => (
-              <Link href={item.href} key={item.label}>
+              <Link
+                aria-current={activeNavigation === item.label ? "location" : undefined}
+                href={item.href}
+                key={item.label}
+                onClick={() => setActiveNavigation(item.label)}
+              >
                 {item.label}
                 <ArrowUpRight aria-hidden="true" size={15} />
               </Link>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
-import { ArrowRight, Info, MessageSquare, Phone } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { ArrowRight, Check, Info, MessageSquare, Phone } from "lucide-react";
 import { company, products } from "@/data/salagardenData";
+import "./QuoteForm.css";
 
 export function QuoteForm() {
   const search = useSyncExternalStore(
@@ -23,12 +24,14 @@ export function QuoteForm() {
 
   const [selectedProductOverride, setSelectedProductOverride] = useState<string | null>(null);
   const selectedProduct = selectedProductOverride ?? queryProduct;
-  const [showContactOptions, setShowContactOptions] = useState(false);
-  const [submitState, setSubmitState] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const successDialog = useRef<HTMLDialogElement>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
+  const [submitState, setSubmitState] = useState<"idle" | "sending" | "error">("idle");
   const [submitMessage, setSubmitMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
+    address: "",
     note: "",
   });
 
@@ -68,6 +71,7 @@ export function QuoteForm() {
     const name = (target.elements.namedItem("name") as HTMLInputElement)?.value || "";
     const phone = (target.elements.namedItem("phone") as HTMLInputElement)?.value || "";
     const product = (target.elements.namedItem("product") as HTMLSelectElement)?.value || "";
+    const address = (target.elements.namedItem("address") as HTMLInputElement)?.value || "";
     const note = (target.elements.namedItem("note") as HTMLTextAreaElement)?.value || "";
 
     if (!product) {
@@ -82,7 +86,7 @@ export function QuoteForm() {
 
     const productSelect = target.elements.namedItem("product") as HTMLSelectElement | null;
     productSelect?.setCustomValidity("");
-    setFormData({ name, phone, note });
+    setFormData({ name, phone, address, note });
     setSubmitState("sending");
     setSubmitMessage("");
 
@@ -90,7 +94,7 @@ export function QuoteForm() {
       const response = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, product, note }),
+        body: JSON.stringify({ name, phone, product, address, note }),
       });
       const result = await response.json() as { success?: boolean; message?: string };
 
@@ -98,8 +102,8 @@ export function QuoteForm() {
         throw new Error(result.message || "Không thể gửi yêu cầu báo giá.");
       }
 
-      setSubmitState("success");
-      setSubmitMessage(result.message || "Yêu cầu báo giá đã được gửi thành công.");
+      setSubmitState("idle");
+      successDialog.current?.showModal();
     } catch (error) {
       setSubmitState("error");
       setSubmitMessage(
@@ -111,26 +115,14 @@ export function QuoteForm() {
   const currentProductObj = products.find((p) => p.slug === selectedProduct);
 
   return (
-    <div className="quote-panel" data-scroll-reveal="right" id="khung-bao-gia">
-      {showContactOptions || submitState === "success" || submitState === "error" ? (
+    <div className="quote-panel" id="khung-bao-gia">
+      {submitState === "error" ? (
         <div aria-live="polite" className="quote-response" role="status">
           <span className="response-icon">
             <Info aria-hidden="true" size={24} />
           </span>
-          <h3>
-            {submitState === "success"
-              ? "Yêu Cầu Đã Được Gửi"
-              : submitState === "error"
-                ? "Gửi Email Chưa Thành Công"
-                : "Thông Tin Chưa Được Gửi"}
-          </h3>
-          <p className="response-copy">
-            {submitState === "success"
-              ? submitMessage
-              : submitState === "error"
-                ? submitMessage
-                : `Thông tin của ${formData.name} chỉ đang hiển thị trên trang này. Website chưa gửi dữ liệu đến cửa hàng.`}
-          </p>
+          <h3>Gửi Email Chưa Thành Công</h3>
+          <p className="response-copy">{submitMessage}</p>
           {currentProductObj && (
             <div className="quote-response-product">
               <span>Sản phẩm quan tâm:</span>
@@ -138,9 +130,7 @@ export function QuoteForm() {
             </div>
           )}
           <p className="response-prompt">
-            {submitState === "success"
-              ? "Bộ phận tư vấn sẽ liên hệ lại với bạn theo số điện thoại đã cung cấp:"
-              : "Để gửi yêu cầu và xác nhận thông tin sản phẩm, vui lòng gọi hoặc nhắn Zalo:"}
+            Để gửi yêu cầu và xác nhận thông tin sản phẩm, vui lòng gọi hoặc nhắn Zalo:
           </p>
           <div className="quote-response-actions">
             <a className="button button-gold" href={`tel:${company.phoneLink}`}>
@@ -158,7 +148,6 @@ export function QuoteForm() {
           <button
             className="text-button"
             onClick={() => {
-              setShowContactOptions(false);
               setSubmitState("idle");
               setSubmitMessage("");
             }}
@@ -171,13 +160,12 @@ export function QuoteForm() {
         <>
           <div className="quote-heading">
             <h3>Trao Đổi Nhu Cầu & Báo Giá</h3>
-            <p>
-              Điền thông tin để gửi yêu cầu báo giá trực tiếp đến cửa hàng pháo hoa.
-            </p>
           </div>
           <form className="quote-form" id="quote-form-element" onSubmit={handleSubmit}>
             <label>
-              Họ và tên <span aria-hidden="true">*</span>
+              <span className="quote-label-text">
+                Họ và tên <span aria-hidden="true">*</span>
+              </span>
               <input
                 autoComplete="name"
                 defaultValue={formData.name}
@@ -188,7 +176,9 @@ export function QuoteForm() {
             </label>
 
             <label>
-              Số điện thoại / Zalo <span aria-hidden="true">*</span>
+              <span className="quote-label-text">
+                Số điện thoại / Zalo <span aria-hidden="true">*</span>
+              </span>
               <input
                 autoComplete="tel"
                 defaultValue={formData.phone}
@@ -201,7 +191,9 @@ export function QuoteForm() {
             </label>
 
             <label>
-              Sản phẩm hoặc dịch vụ quan tâm <span aria-hidden="true">*</span>
+              <span className="quote-label-text">
+                Sản phẩm hoặc dịch vụ quan tâm <span aria-hidden="true">*</span>
+              </span>
               <select
                 name="product"
                 onChange={(event) => {
@@ -221,17 +213,28 @@ export function QuoteForm() {
             </label>
 
             <label>
-              Ghi chú số lượng & địa chỉ giao hàng
+              <span className="quote-label-text">Địa chỉ giao hàng (tùy chọn)</span>
+              <input
+                autoComplete="shipping street-address"
+                defaultValue={formData.address}
+                maxLength={300}
+                name="address"
+                placeholder="Số nhà, tên đường, phường/xã, tỉnh/thành phố"
+              />
+            </label>
+
+            <label>
+              <span className="quote-label-text">Ghi chú số lượng</span>
               <textarea
                 defaultValue={formData.note || initialNote}
                 key={search}
                 name="note"
-                placeholder="Ví dụ: Số lượng 2 giàn, giao về KĐT EcoGarden Huế hoặc Ngũ Hành Sơn Đà Nẵng..."
+                placeholder="Ví dụ: Số lượng 2 giàn"
                 rows={3}
               />
             </label>
 
-            <button className="button button-red quote-submit" disabled={submitState === "sending"} type="submit">
+            <button className="button button-gold quote-submit" disabled={submitState === "sending"} ref={submitButton} type="submit">
               {submitState === "sending" ? "Đang gửi..." : "Gửi Yêu Cầu Báo Giá"}
               {submitState !== "sending" && <ArrowRight aria-hidden="true" size={18} />}
             </button>
@@ -243,6 +246,24 @@ export function QuoteForm() {
           </form>
         </>
       )}
+      <dialog
+        aria-describedby="quote-success-description"
+        aria-labelledby="quote-success-title"
+        className="quote-success-dialog"
+        onClose={() => submitButton.current?.focus({ preventScroll: true })}
+        ref={successDialog}
+      >
+        <span className="response-icon">
+          <Check aria-hidden="true" size={24} />
+        </span>
+        <h3 id="quote-success-title">Cảm ơn bạn đã gửi yêu cầu tư vấn!</h3>
+        <p className="response-copy" id="quote-success-description">
+          Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.
+        </p>
+        <form method="dialog">
+          <button className="button button-red" type="submit">Đóng</button>
+        </form>
+      </dialog>
     </div>
   );
 }

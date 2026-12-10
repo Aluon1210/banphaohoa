@@ -1,169 +1,219 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Flame } from "lucide-react";
-import {
-  products,
-  retailPrices,
-  type CatalogItem,
-  type ProductType,
-} from "@/data/salagardenData";
+import { ArrowUpRight, ChevronDown, ReceiptText, X } from "lucide-react";
+import { products, retailPrices, type ProductType } from "@/data/salagardenData";
 import { QuoteButton } from "./QuoteButton";
+import "./ProductSection.css";
 
-type ProductFilter = "all" | ProductType | "service";
+type ProductFilter = "all" | ProductType | "combo" | "service";
+type PreviewStatus = "loading" | "playing" | "unavailable" | "manual";
+
+const previewLabels = {
+  loading: "Đang tải video…",
+  unavailable: "Chưa tải được video xem trước",
+  manual: "Nhấn để xem video",
+};
 
 const categories: { id: ProductFilter; label: string }[] = [
-  { id: "all", label: `Tất Cả Danh Mục (${products.length})` },
-  {
-    id: "phun-vien",
-    label: `Phun Viên (${products.filter((product) => product.productType === "phun-vien").length})`,
-  },
-  {
-    id: "nhap-nhay",
-    label: `Nhấp Nháy (${products.filter((product) => product.productType === "nhap-nhay").length})`,
-  },
-  {
-    id: "phun-hoa",
-    label: `Phun Hoa (${products.filter((product) => product.productType === "phun-hoa").length})`,
-  },
-  {
-    id: "service",
-    label: `Dịch Vụ Trình Diễn (${products.filter((product) => product.category === "service").length})`,
-  },
+  { id: "all", label: "Tất cả" },
+  { id: "phun-vien", label: "Phun viên" },
+  { id: "nhap-nhay", label: "Nhấp nháy" },
+  { id: "phun-hoa", label: "Phun hoa" },
+  { id: "combo", label: "Combo ưu đãi" },
+  { id: "service", label: "Trình diễn sự kiện" },
 ];
 
 export function ProductSection() {
   const [activeCategory, setActiveCategory] = useState<ProductFilter>("all");
+  const [showPrices, setShowPrices] = useState(false);
+  const [preview, setPreview] = useState<{ slug: string; status: PreviewStatus } | null>(null);
+  const [videoProduct, setVideoProduct] = useState<(typeof products)[number] | null>(null);
+  const videoDialog = useRef<HTMLDialogElement>(null);
+  const visibleProducts = products.filter(
+    (product) =>
+      activeCategory === "all" || (product.productType ?? product.category) === activeCategory,
+  );
 
-  const filteredProducts =
-    activeCategory === "all"
-      ? products
-      : activeCategory === "service"
-        ? products.filter((product) => product.category === "service")
-        : products.filter((product) => product.productType === activeCategory);
+  function updatePreview(slug: string, status: PreviewStatus) {
+    setPreview((current) => current?.slug === slug ? { slug, status } : current);
+  }
 
   return (
-    <section className="catalog-section section-pad" id="san-pham">
+    <section className="catalog-section" id="san-pham" aria-labelledby="catalog-title">
       <div className="page-wrap">
-        <div className="section-heading catalog-heading" data-scroll-reveal="up">
-          <div>
-            <span className="section-kicker">DANH MỤC ĐANG BÁN</span>
-            <h2 className="section-title">Chọn pháo hoa Z121<br />phù hợp với dịp của bạn</h2>
-          </div>
-          <p>
-            Giá niêm yết tại cửa hàng. Chọn mẫu để xem thông tin, hoặc gửi yêu cầu để được tư vấn theo nhu cầu và địa điểm nhận hàng.
-          </p>
-        </div>
+        <header className="catalog-heading">
+          <h2 id="catalog-title">Danh mục pháo hoa Z121</h2>
+          <p>Giá bán tại cửa hàng Huế và Đà Nẵng</p>
+        </header>
 
-        {/* Category Filters */}
-        <div className="category-filter-wrap">
-          <div className="category-filter-bar">
-            {categories.map((cat) => (
+        <div className="catalog-toolbar">
+          <div className="catalog-filters" role="group" aria-label="Lọc theo danh mục">
+            {categories.map((category) => (
               <button
-                className={`category-filter-btn ${activeCategory === cat.id ? "active" : ""}`}
-                aria-pressed={activeCategory === cat.id}
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                aria-pressed={activeCategory === category.id}
+                className="catalog-filter"
+                key={category.id}
+                onClick={() => setActiveCategory(category.id)}
                 type="button"
               >
-                {cat.label}
+                {category.label}
               </button>
             ))}
           </div>
+          <button
+            aria-controls="catalog-price-list"
+            aria-expanded={showPrices}
+            className="catalog-price-toggle"
+            onClick={() => setShowPrices((isOpen) => !isOpen)}
+            type="button"
+          >
+            <ReceiptText aria-hidden="true" size={17} />
+            Bảng giá tham khảo
+            <ChevronDown aria-hidden="true" className="catalog-chevron" size={15} />
+          </button>
         </div>
 
-        <div className="retail-price-panel" aria-label="Bảng giá lẻ">
-          <div className="retail-price-heading">
-            <span>Bảng giá tham khảo</span>
-            <strong>Niêm yết tại cửa hàng Huế &amp; Đà Nẵng</strong>
-          </div>
-          <div className="retail-price-grid">
-            {retailPrices.map((item) => (
-              <div className="retail-price-item" key={item.name}>
-                <span>{item.name}</span>
-                <strong>{item.price}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
+        <dl className="catalog-price-list" id="catalog-price-list" hidden={!showPrices}>
+          {retailPrices.map((item) => (
+            <div className="catalog-price-entry" key={item.name}>
+              <dt>{item.name}</dt>
+              <dd>{item.price}</dd>
+            </div>
+          ))}
+        </dl>
 
-        {/* Product Grid */}
-        <div className="product-grid" key={activeCategory}>
-          {filteredProducts.map((product: CatalogItem, index: number) => (
-            <article
-              className="product-card is-category-enter"
-              key={product.slug}
-            >
-              <Link
-                aria-label={`Xem chi tiết sản phẩm ${product.name}`}
-                className="product-image-link"
-                href={`/san-pham/${product.slug}`}
-              >
-                <Image
-                  alt={product.imageAlt}
-                  className="product-card-image"
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                  src={product.image}
-                />
-                <div className="product-image-spotlight" />
-                <div className="product-card-badge">
-                  <span className="product-index">0{index + 1}</span>
-                  <span className="product-category-tag">
-                    {product.category === "service" ? "GÓI SỰ KIỆN" : "CHÍNH HÃNG Z121"}
-                  </span>
-                </div>
-                <span className="product-image-arrow">
-                  <ArrowUpRight aria-hidden="true" size={18} />
-                </span>
-              </Link>
+        <p className="catalog-visually-hidden" role="status">
+          Hiển thị {visibleProducts.length} mục
+        </p>
+        <div className="catalog-grid">
+          {visibleProducts.map((product) => {
+            const titleId = `catalog-${product.slug}`;
+            const previewStatus = preview?.slug === product.slug ? preview.status : null;
+            const photo = (
+              <Image
+                alt={product.imageAlt}
+                fill
+                loading="lazy"
+                sizes="(max-width: 600px) 35vw, (max-width: 960px) 45vw, (max-width: 1120px) 31vw, (max-width: 1304px) 23vw, 292px"
+                src={product.image}
+              />
+            );
 
-              <div className="product-card-copy">
-                <h3>
-                  <Link href={`/san-pham/${product.slug}`}>{product.name}</Link>
-                </h3>
+            return (
+              <article className="catalog-card" key={product.slug}>
+                <div className="catalog-card-link-wrap">
+                  {product.video ? (
+                    <button
+                      aria-haspopup="dialog"
+                      aria-label={`Mở video ${product.name}`}
+                      className="catalog-photo"
+                      onClick={() => {
+                        setPreview(null);
+                        setVideoProduct(product);
+                        videoDialog.current?.showModal();
+                      }}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
-                {product.price && (
-                  <div className="product-card-price">
-                    <span>Giá lẻ</span>
-                    <strong>{product.price}</strong>
-                  </div>
-                )}
-
-                <p className="product-note">
-                  <Flame aria-hidden="true" size={14} />
-                  <span>{product.cardNote}</span>
-                </p>
-
-                {/* Tags */}
-                {product.tags && product.tags.length > 0 && (
-                  <div className="product-tags-row">
-                    {product.tags.slice(0, 3).map((tag) => (
-                      <span className="product-tag-pill" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <p className="product-description">{product.description}</p>
-
-                {/* Action Buttons */}
-                <div className="product-card-actions">
-                  <Link className="product-detail-link" href={`/san-pham/${product.slug}`}>
-                    Xem Chi Tiết <ArrowRight aria-hidden="true" size={15} />
+                        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                        setPreview({ slug: product.slug, status: reducedMotion ? "manual" : "loading" });
+                      }}
+                      onPointerLeave={() => setPreview(null)}
+                      type="button"
+                    >
+                      {photo}
+                      {(previewStatus === "loading" || previewStatus === "playing") && (
+                        <video
+                          aria-hidden="true"
+                          autoPlay
+                          className="catalog-product-video"
+                          data-playing={previewStatus === "playing"}
+                          loop
+                          muted
+                          onError={() => updatePreview(product.slug, "unavailable")}
+                          onPlaying={() => updatePreview(product.slug, "playing")}
+                          playsInline
+                          src={product.video}
+                        />
+                      )}
+                      {previewStatus && previewStatus !== "playing" && (
+                        <span aria-hidden="true" className="catalog-preview-status">
+                          {previewLabels[previewStatus]}
+                        </span>
+                      )}
+                    </button>
+                  ) : (
+                    <Link
+                      aria-label={`Xem chi tiết ${product.name}`}
+                      className="catalog-photo"
+                      href={`/san-pham/${product.slug}`}
+                    >
+                      {photo}
+                    </Link>
+                  )}
+                  <Link
+                    aria-labelledby={titleId}
+                    className="catalog-card-title-link"
+                    href={`/san-pham/${product.slug}`}
+                  >
+                    <div className="catalog-card-title">
+                      <h3 id={titleId}>{product.name}</h3>
+                      <ArrowUpRight aria-hidden="true" size={18} />
+                    </div>
                   </Link>
-                  <QuoteButton slug={product.slug}>
-                    Nhận Báo Giá
+                </div>
+                <div className="catalog-card-footer">
+                  <div className="catalog-prices">
+                    <strong className="catalog-price">
+                      {product.salePrice && <span className="catalog-visually-hidden">Giá khuyến mãi </span>}
+                      {product.salePrice ?? product.price ?? "Liên hệ"}
+                    </strong>
+                    {product.originalPrice && product.salePrice && (
+                      <>
+                        <span className="catalog-visually-hidden">Giá niêm yết </span>
+                        <del>{product.originalPrice}</del>
+                      </>
+                    )}
+                  </div>
+                  <QuoteButton className="catalog-quote" slug={product.slug}>
+                    Nhận báo giá
+                    <span className="catalog-visually-hidden"> {product.name}</span>
                   </QuoteButton>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
+        {visibleProducts.length === 0 && (
+          <p className="catalog-empty">Danh mục này chưa có sản phẩm.</p>
+        )}
       </div>
+      <dialog
+        aria-labelledby="catalog-video-title"
+        className="catalog-video-dialog"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => setVideoProduct(null)}
+        ref={videoDialog}
+      >
+        <div className="catalog-video-content">
+          <header className="catalog-video-header">
+            <h3 id="catalog-video-title">{videoProduct?.name}</h3>
+            <button aria-label="Đóng video" onClick={() => videoDialog.current?.close()} type="button">
+              <X aria-hidden="true" size={22} />
+            </button>
+          </header>
+          {videoProduct?.video && (
+            <video autoPlay controls playsInline poster={videoProduct.image} src={videoProduct.video}>
+              Trình duyệt của quý khách không hỗ trợ phát video.
+            </video>
+          )}
+        </div>
+      </dialog>
     </section>
   );
 }

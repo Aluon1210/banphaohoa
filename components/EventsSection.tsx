@@ -5,23 +5,6 @@ import Image from "next/image";
 import { ArrowRight, Calendar, CheckCircle, MapPin, Sparkles, X } from "lucide-react";
 import { events } from "@/data/salagardenData";
 
-// Extended gallery images per event (from PDF scan)
-const eventGalleries: Record<number, string[]> = {
-  0: ["/media/info/arts-university-2026.jpg", "/images/pdf-p10-2.png", "/images/pdf-p10-5.png"],
-  1: ["/media/info/nonglam-event-1.jpg", "/media/info/nonglam-event-2.jpg", "/media/info/nonglam-event-2025.jpg"],
-  2: ["/media/info/science-event-2026.jpg", "/media/info/science-event-2025.jpg", "/images/pdf-p9-24.png", "/images/pdf-p9-27.png"],
-  3: ["/media/info/foreign-language-certificate.jpg", "/images/pdf-p8-4.png", "/images/pdf-p8-5.png"],
-  4: ["/media/info/nonglam-event-2025-2.jpg", "/images/pdf-p11-1.png"],
-};
-
-const mobileEventLabels = [
-  { title: "Chào đón tân sinh viên 2026", venue: "Đại học Nghệ thuật Huế" },
-  { title: "Chào đón tân sinh viên", venue: "Đại học Nông Lâm Huế" },
-  { title: "Chào đón tân sinh viên", venue: "Đại học Khoa học Huế" },
-  { title: "Chào đón tân sinh viên K23", venue: "Đại học Ngoại ngữ Huế" },
-  { title: "Chào đón TSV K49", venue: "THPT Chuyên Khoa học Huế" },
-];
-
 export function EventsSection() {
   const [selectedEventIndex, setSelectedEventIndex] = useState(0);
   const [expandedEventIndex, setExpandedEventIndex] = useState<number | null>(null);
@@ -31,8 +14,9 @@ export function EventsSection() {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const didSwipe = useRef(false);
   const currentEvent = events[selectedEventIndex];
-  const gallery = eventGalleries[selectedEventIndex] ?? [currentEvent.image];
+  const gallery = currentEvent.gallery;
   const currentImage = gallery[galleryIndex] ?? gallery[0];
+  const photoLabel = currentEvent.galleryLabel ?? currentEvent.title;
 
   useEffect(() => {
     if (!lightboxImage) return;
@@ -65,18 +49,18 @@ export function EventsSection() {
           key={`${selectedEventIndex}-${galleryIndex}`}
           role="button"
           tabIndex={0}
-          aria-label={`Xem ảnh lớn: ${currentEvent.title}`}
+          aria-label={`Xem ảnh lớn: ${photoLabel}`}
           onClick={() => {
             if (didSwipe.current) {
               didSwipe.current = false;
               return;
             }
-            setLightboxImage({ src: currentImage, alt: currentEvent.title });
+            setLightboxImage({ src: currentImage, alt: photoLabel });
           }}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              setLightboxImage({ src: currentImage, alt: currentEvent.title });
+              setLightboxImage({ src: currentImage, alt: photoLabel });
             }
           }}
           onTouchStart={(event) => {
@@ -99,7 +83,7 @@ export function EventsSection() {
           }}
         >
           <Image
-            alt={currentEvent.title}
+            alt={photoLabel}
             className="event-photo-image"
             fill
             key={currentImage}
@@ -114,12 +98,12 @@ export function EventsSection() {
           )}
           <div className="event-photo-tag">
             <Sparkles size={14} />
-            <span>HÌNH ẢNH THỰC TẾ TỪ HỒ SƠ NĂNG LỰC</span>
+            <span>{currentEvent.galleryLabel ?? "HÌNH ẢNH THỰC TẾ TỪ HỒ SƠ NĂNG LỰC"}</span>
           </div>
           <figcaption>
             <span className="event-venue-tag">{currentEvent.venue}</span>
             <strong>{currentEvent.title}</strong>
-            <p>{currentEvent.highlight}</p>
+            {currentEvent.highlight && <p>{currentEvent.highlight}</p>}
           </figcaption>
         </figure>
       </div>
@@ -151,9 +135,8 @@ export function EventsSection() {
               {events.map((event, idx) => {
                 const isSelected = selectedEventIndex === idx;
                 const isExpanded = expandedEventIndex === idx;
-                const mobileLabel = mobileEventLabels[idx];
                 return (
-                  <li className="event-list-entry" key={`${event.date}-${event.title}`}>
+                  <li className="event-list-entry" key={event.venue}>
                     <button
                       className={`event-item-interactive ${isSelected ? "selected" : ""} ${isExpanded ? "expanded" : ""}`}
                       onClick={() => selectEvent(idx)}
@@ -161,22 +144,25 @@ export function EventsSection() {
                       aria-pressed={isSelected}
                       aria-expanded={isExpanded}
                     >
-                      <div className={`event-item-left ${event.date ? "" : "no-date"}`}>
-                        {event.date && (
-                          <time>
-                            <Calendar aria-hidden="true" size={13} />
-                            {event.date}
-                          </time>
-                        )}
+                      <div className="event-item-left">
+                        <div className="event-years d-flex align-items-start gap-1">
+                          <Calendar aria-hidden="true" className="flex-shrink-0 mt-1" color="var(--royal-blue)" size={13} />
+                          <div className="d-flex flex-wrap column-gap-1">
+                            {event.years.map((year, yearIndex) => (
+                              <time dateTime={String(year)} key={year}>
+                                {`${year}${yearIndex < event.years.length - 1 ? "," : ""}`}
+                              </time>
+                            ))}
+                          </div>
+                        </div>
                         <div className="event-info">
                           <strong>
-                            <span className="event-info-desktop">{event.title}</span>
-                            <span className="event-info-mobile">{mobileLabel?.title ?? event.title}</span>
+                            <span>{event.title}</span>
                           </strong>
                           <span>
                             <MapPin aria-hidden="true" size={12} />
                             <span className="event-info-desktop">{event.venue}</span>
-                            <span className="event-info-mobile">{mobileLabel?.venue ?? event.venue}</span>
+                            <span className="event-info-mobile">{event.mobileVenue}</span>
                           </span>
                         </div>
                       </div>
