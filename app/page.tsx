@@ -11,9 +11,7 @@ import {
   PackageCheck,
   Phone,
   ShieldCheck,
-  Sparkles,
   Star,
-  Warehouse,
 } from "lucide-react";
 import { EventsSection } from "@/components/EventsSection";
 import { FloatingContact } from "@/components/FloatingContact";
@@ -57,7 +55,7 @@ export default function Home() {
         <ProductSection />
 
         <section className="intro-section section-pad" id="gioi-thieu">
-          <div className="page-wrap intro-layout px-3 px-md-0">
+          <div className="page-wrap intro-layout">
             {/* Cột trái (7 cột): Triết lý kinh doanh, năng lực kho bãi 500m2, 4 Giá trị cốt lõi */}
             <div className="intro-copy" data-scroll-reveal="left">
               <h2 className="section-title">Chất lượng tạo nên thương hiệu.<br />Uy tín tạo nên thành công.</h2>
@@ -91,7 +89,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Cột phải (5 cột): Card Hồ Sơ Pháp Lý nền Đỏ đô #970019 viền Gold #D9B45B */}
+            {/* Cột phải (5 cột): Card hồ sơ pháp lý doanh nghiệp */}
             <aside aria-label="Hồ sơ pháp lý doanh nghiệp" className="legal-card" data-scroll-reveal="right">
               <div className="legal-card-header">
                 <div className="legal-seal-badge">
@@ -149,7 +147,7 @@ export default function Home() {
                   <Award aria-hidden="true" size={18} />
                   <span>Kinh doanh pháo hoa hợp pháp theo Nghị định 137/2020/NĐ-CP của Chính phủ</span>
                 </div>
-                <a className="button button-gold legal-cta" href="#bao-gia">
+                <a className="button button-accent legal-cta" href="#bao-gia">
                   <span>Liên Hệ Nhận Báo Giá Ngay</span>
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </a>
@@ -200,7 +198,6 @@ export default function Home() {
         <section className="gallery-strip-section" aria-label="Thư viện ảnh sự kiện">
           <div className="gallery-strip-header page-wrap" data-scroll-reveal="up">
             <div className="section-label" style={{ justifyContent: "center" }}>
-              <Sparkles size={15} aria-hidden="true" />
               <span>THƯ VIỆN HÌNH ẢNH THỰC TẾ</span>
             </div>
             <h2 className="section-title section-title-centered">Khoảnh Khắc Rực Rỡ Từ Các Sự Kiện</h2>
@@ -212,7 +209,7 @@ export default function Home() {
                 className="gallery-scroll-item"
                 data-scroll-reveal={i % 2 === 0 ? "scale" : "diagonal-right"}
                 data-reveal-sequence="image"
-                key={item.venue}
+                key={`${item.venue}-${item.title}`}
               >
                 <div className="gallery-scroll-image">
                   <Image
@@ -343,7 +340,7 @@ export default function Home() {
 
         {/* SECTION 5: HỆ THỐNG CỬA HÀNG & FORM ĐẶT HÀNG NHANH */}
         <section className="contact-section section-pad" id="bao-gia">
-          <div className="page-wrap contact-layout px-3 px-md-0">
+          <div className="page-wrap contact-layout">
             <header className="contact-heading" data-scroll-reveal="up">
               <h2 className="section-title section-title-centered">Cửa hàng tại Huế &amp; Đà Nẵng</h2>
             </header>
@@ -351,7 +348,8 @@ export default function Home() {
             <div className="contact-copy">
               <ul aria-label="Địa chỉ cửa hàng" className="store-cards-grid">
                 {stores.map((store) => (
-                  <li className="store-card" key={store.number}>
+                  <li className="store-card" data-store={store.slug} key={store.number}>
+                    <span className="store-card-pin" aria-hidden="true"><MapPin size={24} /></span>
                     <div className="store-card-info">
                       <h3>{store.city}</h3>
                       <p className="store-name">{store.name}</p>
@@ -366,7 +364,7 @@ export default function Home() {
                         rel="noopener noreferrer"
                         target="_blank"
                       >
-                        Chỉ đường <ArrowUpRight aria-hidden="true" size={16} />
+                        Chỉ đường trên Google Maps <ArrowUpRight aria-hidden="true" size={16} />
                       </a>
                     </div>
                     <div className="store-card-image">
@@ -401,10 +399,6 @@ export default function Home() {
                 </div>
               </section>
 
-              <ul aria-label="Thông tin mua hàng" className="contact-store-facts">
-                <li><BadgeCheck aria-hidden="true" size={16} /> Chính hãng Z121, có hóa đơn VAT</li>
-                <li><Warehouse aria-hidden="true" size={16} /> Kho 500 m² đạt chuẩn PCCC tại Huế và Đà Nẵng</li>
-              </ul>
             </div>
 
             {/* Cột phải: Form Đặt Hàng & Báo Giá Trực Tuyến */}

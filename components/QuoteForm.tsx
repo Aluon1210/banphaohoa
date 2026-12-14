@@ -44,9 +44,9 @@ export function QuoteForm() {
         products.some((product) => product.slug === event.detail)
       ) {
         setSelectedProductOverride(event.detail);
-        const formEl = document.getElementById("quote-form-element");
-        if (formEl) {
-          formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        const quotePanel = document.getElementById("khung-bao-gia");
+        if (quotePanel) {
+          quotePanel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
     };
@@ -133,7 +133,7 @@ export function QuoteForm() {
             Để gửi yêu cầu và xác nhận thông tin sản phẩm, vui lòng gọi hoặc nhắn Zalo:
           </p>
           <div className="quote-response-actions">
-            <a className="button button-gold" href={`tel:${company.phoneLink}`}>
+            <a className="button button-accent" href={`tel:${company.phoneLink}`}>
               <Phone aria-hidden="true" size={17} /> Gọi tư vấn: {company.phone}
             </a>
             <a
@@ -234,15 +234,10 @@ export function QuoteForm() {
               />
             </label>
 
-            <button className="button button-gold quote-submit" disabled={submitState === "sending"} ref={submitButton} type="submit">
+            <button className="button button-accent quote-submit" disabled={submitState === "sending"} ref={submitButton} type="submit">
               {submitState === "sending" ? "Đang gửi..." : "Gửi Yêu Cầu Báo Giá"}
               {submitState !== "sending" && <ArrowRight aria-hidden="true" size={18} />}
             </button>
-
-            <div className="quote-guarantee">
-              <MessageSquare aria-hidden="true" size={15} />
-              <span>Thông tin được gửi an toàn qua email; cần hỗ trợ gấp có thể gọi hoặc nhắn Zalo.</span>
-            </div>
           </form>
         </>
       )}

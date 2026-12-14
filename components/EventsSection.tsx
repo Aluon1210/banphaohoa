@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Calendar, CheckCircle, MapPin, Sparkles, X } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle, MapPin, X } from "lucide-react";
 import { events } from "@/data/salagardenData";
 
 export function EventsSection() {
@@ -90,16 +90,6 @@ export function EventsSection() {
             sizes="(max-width: 760px) 100vw, 45vw"
             src={currentImage}
           />
-          <div className="event-photo-overlay" />
-          {gallery.length > 1 && (
-            <div className="event-photo-counter">
-              {galleryIndex + 1} / {gallery.length}
-            </div>
-          )}
-          <div className="event-photo-tag">
-            <Sparkles size={14} />
-            <span>{currentEvent.galleryLabel ?? "HÌNH ẢNH THỰC TẾ TỪ HỒ SƠ NĂNG LỰC"}</span>
-          </div>
           <figcaption>
             <span className="event-venue-tag">{currentEvent.venue}</span>
             <strong>{currentEvent.title}</strong>
@@ -119,7 +109,7 @@ export function EventsSection() {
           <div>
             <h2 className="section-title">Dấu Ấn Nghệ Thuật Ánh Sáng<br />Tại Các Sự Kiện Tiêu Biểu</h2>
           </div>
-          <a className="button button-gold events-top-cta" href="#bao-gia">
+          <a className="button button-accent events-top-cta" href="#bao-gia">
             Tư Vấn Kịch Bản Sự Kiện <ArrowRight aria-hidden="true" size={17} />
           </a>
         </div>
@@ -136,7 +126,7 @@ export function EventsSection() {
                 const isSelected = selectedEventIndex === idx;
                 const isExpanded = expandedEventIndex === idx;
                 return (
-                  <li className="event-list-entry" key={event.venue}>
+                  <li className="event-list-entry" key={`${event.venue}-${event.title}`}>
                     <button
                       className={`event-item-interactive ${isSelected ? "selected" : ""} ${isExpanded ? "expanded" : ""}`}
                       onClick={() => selectEvent(idx)}
@@ -144,18 +134,18 @@ export function EventsSection() {
                       aria-pressed={isSelected}
                       aria-expanded={isExpanded}
                     >
-                      <div className="event-item-left">
-                        <div className="event-years d-flex align-items-start gap-1">
+                      <span className="event-item-left">
+                        <span className="event-years d-flex align-items-start gap-1">
                           <Calendar aria-hidden="true" className="flex-shrink-0 mt-1" color="var(--royal-blue)" size={13} />
-                          <div className="d-flex flex-wrap column-gap-1">
+                          <span className="d-flex flex-wrap column-gap-1">
                             {event.years.map((year, yearIndex) => (
                               <time dateTime={String(year)} key={year}>
                                 {`${year}${yearIndex < event.years.length - 1 ? "," : ""}`}
                               </time>
                             ))}
-                          </div>
-                        </div>
-                        <div className="event-info">
+                          </span>
+                        </span>
+                        <span className="event-info">
                           <strong>
                             <span>{event.title}</span>
                           </strong>
@@ -164,19 +154,14 @@ export function EventsSection() {
                             <span className="event-info-desktop">{event.venue}</span>
                             <span className="event-info-mobile">{event.mobileVenue}</span>
                           </span>
-                        </div>
-                      </div>
+                        </span>
+                      </span>
                       <span className="event-badge-check">
                         <CheckCircle aria-hidden="true" size={16} />
                       </span>
                     </button>
                     {isExpanded && renderPhotoShowcase("event-photo-showcase-inline")}
-                  </li>
-                );
-              })}
-            </ol>
-
-            {/* Mini photo strip thumbnails */}
+                    {isSelected && (
             <div
               className="event-thumbs-row"
               key={`thumbs-${selectedEventIndex}`}
@@ -200,6 +185,13 @@ export function EventsSection() {
                 </button>
               ))}
             </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+
+
           </div>
 
           {/* Right column: Active Event Showcase Photo with gallery nav */}

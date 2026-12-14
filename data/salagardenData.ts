@@ -29,8 +29,6 @@ export const retailPrices = [
   { name: "VIP 50", price: "900.000đ" },
   { name: "VIP 75", price: "1.400.000đ" },
   { name: "VIP 100", price: "1.800.000đ" },
-  { name: "100 Liền Khối", price: "4.200.000đ" },
-  { name: "Giàn 368", price: "42.000.000đ" },
 ];
 
 export const company = {
@@ -53,6 +51,12 @@ export const company = {
   deliveryScope: "TP. Huế, TP. Đà Nẵng và toàn quốc theo thỏa thuận",
 };
 
+export const vipProductImages = {
+  50: "/images/pdf-p7-8.png",
+  75: "/images/pdf-p7-9.png",
+  100: "/images/pdf-p7-10.png",
+} as const;
+
 export const products: CatalogItem[] = [
   {
     slug: "gian-phun-vien-100-vip",
@@ -61,7 +65,7 @@ export const products: CatalogItem[] = [
     productType: "phun-vien",
     description:
       "Giàn phun viên 100 ống phóng với hiệu ứng tầm cao rực rỡ, đóng gói trong hộp quà đỏ sang trọng. Phù hợp cho dịp sum họp gia đình, Tết và khai trương.",
-    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
+    image: vipProductImages[100],
     imageAlt: "Giàn phun viên VIP 100 chính hãng Z121 với nhãn hộp quà 100",
     gallery: [
       "/media/products/dan-vip-100/hinh-anh-04.jpg",
@@ -102,7 +106,7 @@ export const products: CatalogItem[] = [
     productType: "phun-vien",
     description:
       "Giàn phun viên 75 ống phóng tạo chùm tia vàng kim và đa sắc, phù hợp cho dịp lễ Tết, tiệc mừng và những khoảnh khắc sum vầy.",
-    image: "/media/products/dan-vip-75/anh-dai-dien.jpg",
+    image: vipProductImages[75],
     imageAlt: "Giàn phun viên VIP 75 chính hãng Z121 với nhãn hộp quà 75",
     gallery: [
       "/media/products/dan-vip-75/hinh-anh-06.jpg",
@@ -142,7 +146,7 @@ export const products: CatalogItem[] = [
     productType: "phun-vien",
     description:
       "50 ống phóng với hiệu ứng bung chùm liên tục, tạo không khí hân hoan, ấm áp cho các bữa tiệc gia đình, ngày Tết cổ truyền, liên hoan tân gia và mừng khai trương hồng phát.",
-    image: "/media/products/dan-vip-50/anh-dai-dien.jpg",
+    image: vipProductImages[50],
     imageAlt: "Giàn phun viên VIP 50 chính hãng Z121 với nhãn hộp quà 50",
     gallery: ["/media/products/dan-vip-50/hinh-anh-11.jpg"],
     video: "/media/products/dan-vip-50/video.mp4",
@@ -296,8 +300,8 @@ export const products: CatalogItem[] = [
     category: "combo",
     description:
       "Gói kết hợp Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 1.600.000đ, ưu đãi còn 1.430.000đ.",
-    image: "/media/products/gian-phun-vien/anh-dai-dien.png",
-    imageAlt: "Ảnh đại diện Giàn Phun Viên, một sản phẩm trong Combo Khởi Đầu Rực Rỡ",
+    image: "/khoidaurucro.png",
+    imageAlt: "Combo Khởi Đầu Rực Rỡ",
     cardNote: "3 sản phẩm · Phun Viên, Nhấp Nháy, Phun Hoa",
     originalPrice: "1.600.000đ",
     salePrice: "1.430.000đ",
@@ -325,8 +329,8 @@ export const products: CatalogItem[] = [
     category: "combo",
     description:
       "Gói kết hợp VIP 50, Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 2.600.000đ, ưu đãi còn 2.230.000đ.",
-    image: "/media/products/dan-vip-50/anh-dai-dien.jpg",
-    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 50, một sản phẩm trong Combo Gia Đình Hạnh Phúc",
+    image: "/giadinhhanhphuc.png",
+    imageAlt: "Combo Gia Đình Hạnh Phúc",
     cardNote: "4 sản phẩm · VIP 50 và 3 hiệu ứng",
     originalPrice: "2.600.000đ",
     salePrice: "2.230.000đ",
@@ -355,8 +359,8 @@ export const products: CatalogItem[] = [
     category: "combo",
     description:
       "Gói kết hợp VIP 75, VIP 50, Phun Viên và Nhấp Nháy. Giá niêm yết 3.400.000đ, ưu đãi còn 2.890.000đ.",
-    image: "/media/products/dan-vip-75/anh-dai-dien.jpg",
-    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 75, một sản phẩm trong Combo Khoảnh Khắc Ấn Tượng",
+    image: "/khoangkhacantuong.png",
+    imageAlt: "Combo Khoảnh Khắc Ấn Tượng",
     cardNote: "4 sản phẩm · VIP 75 và VIP 50",
     originalPrice: "3.400.000đ",
     salePrice: "2.890.000đ",
@@ -385,8 +389,8 @@ export const products: CatalogItem[] = [
     category: "combo",
     description:
       "Gói kết hợp VIP 100, VIP 75, VIP 50, Phun Viên, Nhấp Nháy và Phun Hoa. Giá niêm yết 6.100.000đ, ưu đãi còn 5.340.000đ.",
-    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
-    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 100, một sản phẩm trong Combo Đẳng Cấp Thượng Hạng",
+    image: "/dangcapthuonghang.png",
+    imageAlt: "Combo Đẳng Cấp Thượng Hạng",
     cardNote: "6 sản phẩm · VIP 100, VIP 75, VIP 50",
     originalPrice: "6.100.000đ",
     salePrice: "5.340.000đ",
@@ -417,8 +421,8 @@ export const products: CatalogItem[] = [
     category: "combo",
     description:
       "Gói kết hợp VIP 100, VIP 75, VIP 50, Nhấp Nháy, Phun Viên và Phun Hoa. Giá niêm yết 10.200.000đ, ưu đãi còn 8.860.000đ.",
-    image: "/media/products/dan-vip-100/anh-dai-dien.jpg",
-    imageAlt: "Ảnh đại diện Giàn Phun Viên VIP 100, một sản phẩm trong Combo Đại Tiệc Rực Rỡ",
+    image: "/daitecrucro.png",
+    imageAlt: "Combo Đại Tiệc Rực Rỡ",
     cardNote: "11 sản phẩm · VIP 100, VIP 75, VIP 50",
     originalPrice: "10.200.000đ",
     salePrice: "8.860.000đ",
@@ -495,7 +499,16 @@ export const events = [
     venue: "Trường Đại học Khoa học – Đại học Huế",
     mobileVenue: "Đại học Khoa học Huế",
     highlight: "Màn trình diễn pháo hoa rực rỡ chào mừng ngày hội tân sinh viên tại Đại học Khoa học.",
-    gallery: ["/media/info/science-event-2026.jpg", "/media/info/science-event-2025.jpg", "/images/pdf-p9-24.png", "/images/pdf-p9-27.png"],
+    gallery: ["/media/info/science-event-2025.jpg", "/images/pdf-p9-24.png", "/images/pdf-p9-27.png"],
+  },
+  {
+    years: [2026],
+    title: "Ngày hội kỷ niệm 95 năm thành lập Đoàn TNCS Hồ Chí Minh",
+    venue: "Trường Đại học Khoa học – Đại học Huế",
+    mobileVenue: "Đại học Khoa học Huế",
+    highlight: "Đồng hành cùng ngày hội chào mừng kỷ niệm 95 năm thành lập Đoàn TNCS Hồ Chí Minh.",
+    galleryLabel: "Giấy chứng nhận đồng hành ngày 21/3/2026",
+    gallery: ["/media/info/science-event-2026.jpg"],
   },
   {
     years: [2026],
@@ -510,6 +523,7 @@ export const events = [
 export const stores = [
   {
     number: "01",
+    slug: "hue",
     name: "Cửa hàng Pháo hoa Số 3",
     address: "CM2-22 Lê Đức Anh, KĐT EcoGarden, TP. Huế",
     city: "Huế",
@@ -518,6 +532,7 @@ export const stores = [
   },
   {
     number: "02",
+    slug: "da-nang",
     name: "Cửa hàng Pháo hoa Số 50",
     address: "405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng",
     city: "Đà Nẵng",

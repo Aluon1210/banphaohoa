@@ -4,7 +4,7 @@
   max-height: calc(100% - 32px);
   margin: auto;
   padding: clamp(24px, 5vw, 32px);
-  border: 2px solid var(--gold);
+  border: 2px solid var(--accent);
   border-radius: 16px;
   background: var(--cream-card);
   box-shadow: var(--shadow-panel);
@@ -35,4 +35,26 @@
 
 .quote-success-dialog form {
   margin-top: 24px;
+}
+
+.quote-form .quote-submit {
+  border: 1px solid #FFFFFF;
+  background: #FFFFFF;
+  color: var(--royal-blue);
+  box-shadow: none;
+}
+
+.quote-form .quote-submit:hover {
+  border-color: #DCEAFF;
+  background: #DCEAFF;
+  color: var(--royal-blue);
+  box-shadow: none;
+}
+
+.quote-form .quote-submit:disabled {
+  border-color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--royal-blue);
+  cursor: wait;
+  opacity: 0.72;
 }

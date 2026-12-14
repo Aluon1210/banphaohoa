@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, ReceiptText, X } from "lucide-react";
+import { ChevronDown, ReceiptText, X } from "lucide-react";
 import { products, retailPrices, type ProductType } from "@/data/salagardenData";
 import { QuoteButton } from "./QuoteButton";
 import "./ProductSection.css";
@@ -103,7 +103,7 @@ export function ProductSection() {
             );
 
             return (
-              <article className="catalog-card" key={product.slug}>
+              <article className="catalog-card" data-category={product.category} key={product.slug}>
                 <div className="catalog-card-link-wrap">
                   {product.video ? (
                     <button
@@ -161,7 +161,6 @@ export function ProductSection() {
                   >
                     <div className="catalog-card-title">
                       <h3 id={titleId}>{product.name}</h3>
-                      <ArrowUpRight aria-hidden="true" size={18} />
                     </div>
                   </Link>
                 </div>

@@ -27,11 +27,11 @@ function FireworkBurst({
   const pointsRef = useRef<THREE.Points>(null);
   const trailRef = useRef<THREE.Points>(null);
   const headRef = useRef<THREE.Points>(null);
-  const elapsed = useRef(-delay);
+  const elapsed = useRef(7.2 - delay);
   const count = particleCount;
 
   const { colors, velocities } = useMemo(() => {
-    const colorValues = new Float32Array(count * 3);
+    const colorValues = new Float32Array(count * 4 * 3);
     const particleVelocities: THREE.Vector3[] = [];
 
     const random = (index: number, salt: number) => {
@@ -41,16 +41,16 @@ function FireworkBurst({
 
     const cPrimary = new THREE.Color(primaryColor);
     const cSecondary = new THREE.Color(secondaryColor);
-    const cFlash = new THREE.Color("#FFF5C2");
+    const cFlash = new THREE.Color("#FFFFFF");
 
     for (let i = 0; i < count; i += 1) {
       const angle = random(i, 1) * Math.PI * 2;
-      const vertical = 0.18 + random(i, 2) * 0.82;
+      const vertical = random(i, 2) * 2 - 1;
       const horizontal = Math.sqrt(Math.max(0, 1 - vertical * vertical));
-      const speed = 1.35 + random(i, 3) * 1.45;
+      const speed = 1.1 + random(i, 3) * 1.35;
       particleVelocities.push(new THREE.Vector3(
         Math.cos(angle) * horizontal * speed,
-        (vertical - 0.22) * speed,
+        vertical * speed,
         Math.sin(angle) * horizontal * speed
       ));
 
@@ -61,15 +61,19 @@ function FireworkBurst({
           ? cSecondary.clone().lerp(cPrimary, random(i, 6) * 0.5)
           : cFlash.clone();
 
-      colorValues[i * 3] = color.r;
-      colorValues[i * 3 + 1] = color.g;
-      colorValues[i * 3 + 2] = color.b;
+      for (let tail = 0; tail < 4; tail += 1) {
+        const offset = (i * 4 + tail) * 3;
+        const brightness = 1 - tail * 0.22;
+        colorValues[offset] = color.r * brightness;
+        colorValues[offset + 1] = color.g * brightness;
+        colorValues[offset + 2] = color.b * brightness;
+      }
     }
 
     return { colors: colorValues, velocities: particleVelocities };
   }, [count, primaryColor, secondaryColor, seed]);
 
-  const burstPositions = useMemo(() => new Float32Array(count * 3), [count]);
+  const burstPositions = useMemo(() => new Float32Array(count * 4 * 3), [count]);
   const trailPositions = useMemo(() => new Float32Array(48 * 3), []);
   const headPositions = useMemo(() => new Float32Array(3), []);
 
@@ -139,28 +143,30 @@ function FireworkBurst({
 
     for (let i = 0; i < count; i += 1) {
       const velocity = velocities[i];
-      const effectiveTime = (1 - Math.exp(-drag * burstTime)) / drag;
-      const x = apex[0] + velocity.x * effectiveTime;
-      const y = apex[1] + velocity.y * effectiveTime - 0.5 * gravity * burstTime * burstTime;
-      const z = apex[2] + velocity.z * effectiveTime;
-      burstAttribute.setXYZ(i, x, y, z);
+      for (let tail = 0; tail < 4; tail += 1) {
+        const age = Math.max(0, burstTime - tail * 0.045);
+        const effectiveTime = (1 - Math.exp(-drag * age)) / drag;
+        const x = apex[0] + velocity.x * effectiveTime;
+        const y = apex[1] + velocity.y * effectiveTime - 0.5 * gravity * age * age;
+        const z = apex[2] + velocity.z * effectiveTime;
+        burstAttribute.setXYZ(i * 4 + tail, x, y, z);
+      }
     }
 
     burstAttribute.needsUpdate = true;
-    const flicker = Math.sin(burstTime * 22 + seed) * 0.12;
     const fadeIn = Math.min(1, burstTime / 0.12);
     const fadeOut = Math.max(0, (4.15 - burstTime) / 1.35);
-    burstMaterial.opacity = Math.max(0, Math.min(0.95, (fadeIn * fadeOut) + flicker));
+    burstMaterial.opacity = Math.min(1, fadeIn * fadeOut);
   });
 
   return (
     <>
-      <points ref={headRef}>
+      <points ref={headRef} frustumCulled={false}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[headPositions, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          color="#FFF7B8"
+          color="#FFFFFF"
           size={0.16}
           sizeAttenuation
           transparent
@@ -169,7 +175,7 @@ function FireworkBurst({
           blending={THREE.AdditiveBlending}
         />
       </points>
-      <points ref={trailRef}>
+      <points ref={trailRef} frustumCulled={false}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[trailPositions, 3]} />
         </bufferGeometry>
@@ -183,13 +189,13 @@ function FireworkBurst({
           blending={THREE.AdditiveBlending}
         />
       </points>
-      <points ref={pointsRef}>
+      <points ref={pointsRef} frustumCulled={false}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[burstPositions, 3]} />
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.082}
+          size={0.065}
           sizeAttenuation
           transparent
           opacity={0}
@@ -207,12 +213,57 @@ function FireworkField() {
     <>
       <ambientLight intensity={0.5} />
       <FireworkBurst
+        origin={[-8, -4, -2]}
+        apex={[-7, 1.2, -2]}
+        delay={1}
+        seed={444}
+        primaryColor="#FF6B38"
+        secondaryColor="#60B7FF"
+        particleCount={260}
+      />
+      <FireworkBurst
+        origin={[8, -4, -2]}
+        apex={[7, 0.8, -2]}
+        delay={2.8}
+        seed={555}
+        primaryColor="#64FFBA"
+        secondaryColor="#32CBFF"
+        particleCount={280}
+      />
+      <FireworkBurst
+        origin={[-6, -4, -1]}
+        apex={[-5.4, -0.2, -1]}
+        delay={4.8}
+        seed={666}
+        primaryColor="#F96EFF"
+        secondaryColor="#9778FF"
+        particleCount={300}
+      />
+      <FireworkBurst
+        origin={[6, -4, -1]}
+        apex={[5.6, 1.4, -1]}
+        delay={5.1}
+        seed={777}
+        primaryColor="#60B7FF"
+        secondaryColor="#FF4666"
+        particleCount={420}
+      />
+      <FireworkBurst
+        origin={[0, -4, -1]}
+        apex={[0, 0.7, -1]}
+        delay={5.4}
+        seed={888}
+        primaryColor="#8FC5FF"
+        secondaryColor="#FF72BA"
+        particleCount={480}
+      />
+      <FireworkBurst
         origin={[-5.2, -3.3, -2.1]}
         apex={[-3.2, 1.8, -1.8]}
         delay={0.2}
         seed={111}
-        primaryColor="#FFE5A3"
-        secondaryColor="#F2A900"
+        primaryColor="#5A8DFF"
+        secondaryColor="#FF4F86"
         particleCount={300}
       />
       <FireworkBurst
@@ -220,8 +271,8 @@ function FireworkField() {
         apex={[3.2, 2.1, -1.5]}
         delay={2.15}
         seed={222}
-        primaryColor="#FFCF67"
-        secondaryColor="#FF7A89"
+        primaryColor="#FF61D8"
+        secondaryColor="#A886FF"
         particleCount={350}
       />
       <FireworkBurst
@@ -229,13 +280,13 @@ function FireworkField() {
         apex={[0.2, 2.8, -2.2]}
         delay={4.1}
         seed={333}
-        primaryColor="#FFF2B2"
-        secondaryColor="#C9183B"
+        primaryColor="#49EAFF"
+        secondaryColor="#65FFAC"
         particleCount={380}
       />
       <Sparkles
-        color="#D9B45B"
-        count={55}
+        color="#83B3FF"
+        count={130}
         noise={0.25}
         opacity={0.42}
         scale={[12, 7, 3]}

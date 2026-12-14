@@ -41,7 +41,7 @@ Visitors read on a phone or laptop, often before Tết, a wedding, an opening, o
 
 ## Brand Commitments
 
-Legal name: CÔNG TY TNHH TỔ CHỨC SỰ KIỆN PHÁO HOA BQP SALAGARDEN. Short name: BQP SALAGARDEN. Motto: “UY TÍN – CHẤT LƯỢNG – TẬN TÂM”. Philosophy: “Chất lượng tạo nên thương hiệu • Uy tín tạo nên thành công”. Core values: UY TÍN, CHẤT LƯỢNG, TẬN TÂM, AN TOÀN. Palette pinned by the owner: `#970019`, `#D9B45B`, `#FFFAF1`. Vietnamese UI. Representative: Bà Bùi Thị Lý, Giám đốc, hội viên Hội Doanh nhân trẻ TP. Đà Nẵng (YBA Danang). Tax code `0402356447`, registered by Sở Tài Chính TP. Đà Nẵng on 11/09/2026. Charter capital `800.000.000 VNĐ`. Head office: 405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng.
+Legal name: CÔNG TY TNHH TỔ CHỨC SỰ KIỆN PHÁO HOA BQP SALAGARDEN. Short name: BQP SALAGARDEN. Motto: “UY TÍN – CHẤT LƯỢNG – TẬN TÂM”. Philosophy: “Chất lượng tạo nên thương hiệu • Uy tín tạo nên thành công”. Core values: UY TÍN, CHẤT LƯỢNG, TẬN TÂM, AN TOÀN. Current UI palette: royal blue `#0038B8`, light blue `#AFC9F5`, and white `#FFFFFF`. Vietnamese UI. Representative: Bà Bùi Thị Lý, Giám đốc, hội viên Hội Doanh nhân trẻ TP. Đà Nẵng (YBA Danang). Tax code `0402356447`, registered by Sở Tài Chính TP. Đà Nẵng on 11/09/2026. Charter capital `800.000.000 VNĐ`. Head office: 405 Lê Văn Hiến, P. Ngũ Hành Sơn, TP. Đà Nẵng.
 
 ## Evidence on Hand
 

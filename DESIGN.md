@@ -6,24 +6,22 @@ Hệ thống thiết kế giao diện thương hiệu cho **CÔNG TY TNHH TỔ C
 
 ## 1. Bảng Màu Thương Hiệu (Brand Palette)
 
-Áp dụng bộ 3 mã màu chuẩn mực để tôn vinh nét đẹp uy nghiêm, truyền thống lễ hội của dòng pháo hoa Bộ Quốc phòng và sự sang trọng của nghệ thuật ánh sáng:
+Áp dụng bảng màu xanh dương và trắng, thống nhất với giao diện hiện tại:
 
 | Vai trò | Tên màu | Mã HEX | Mô tả & Cách ứng dụng |
 | :--- | :--- | :--- | :--- |
-| **Primary** | **Đỏ đô (Crimson Red)** | `#970019` | Nền Hero Banner, nền Hồ sơ pháp lý, các khối điểm nhấn quyền uy, thẻ cam kết chính hãng Z121, footer. |
-| **Luxury Accent** | **Vàng Gold (Luxury Accent Gold)** | `#D9B45B` | Viền khung ánh kim (`border-[#D9B45B]`), tiêu đề nổi bật, icon điểm nhấn, nút hành động CTA chính (`bg-[#D9B45B] text-[#970019]`), thông số kỹ thuật. |
-| **Background / Text** | **Trắng kem (Warm Cream White)** | `#FFFAF1` | Nền các khu vực nội dung đọc nhiều (Giới thiệu, Danh mục sản phẩm, Bảng thông số, Cửa hàng), chữ tương phản trên nền Đỏ đô. |
+| **Primary** | **Xanh dương hoàng gia (Royal Blue)** | `#0038B8` | Màu nhận diện chính cho header, CTA, các khối điểm nhấn và trạng thái tương tác. |
+| **Accent** | **Xanh dương nhạt** | `#AFC9F5` | Điểm nhấn chữ, icon và viền trên nền xanh đậm. |
+| **Background / Text** | **Trắng** | `#FFFFFF` | Nền các khu vực nội dung, chữ tương phản trên nền xanh. |
 
 ### Quy tắc tương phản (Contrast Rules)
-- **Trên nền Đỏ đô (`#970019`):**
-  - Tiêu đề & Icon: **Gold (`#D9B45B`)** hoặc **Trắng kem (`#FFFAF1`)**
-  - Văn bản nội dung: **Trắng kem (`#FFFAF1`)** (đạt độ tương phản ≥ 7:1)
-  - Viền Card / Divider: `rgba(217, 180, 91, 0.35)` đến `rgba(217, 180, 91, 0.6)`
-- **Trên nền Trắng kem (`#FFFAF1` / `#FFFDF8`):**
-  - Tiêu đề & Nhãn: **Đỏ đô (`#970019`)** (đạt độ tương phản ≥ 8.5:1)
-  - Văn bản nội dung: `#1E1B18` (Ink) hoặc `#5C5549` (Muted Ink)
-  - Nút CTA chính: **Đỏ đô (`#970019`)** chữ **Trắng kem (`#FFFAF1`)** viền **Gold (`#D9B45B`)**
-  - Nút Hotline: **Gold (`#D9B45B`)** chữ **Đỏ đô (`#970019`)** in đậm
+- **Trên nền xanh dương (`#0038B8`):**
+  - Tiêu đề, icon và văn bản: **Trắng (`#FFFFFF`)** hoặc **Xanh dương nhạt (`#AFC9F5`)**
+  - CTA dùng gradient xanh dương, chữ trắng.
+- **Trên nền trắng (`#FFFFFF`):**
+  - Tiêu đề & nhãn: **Xanh dương hoàng gia (`#0038B8`)**
+  - Văn bản nội dung: `#182133` (Ink) hoặc `#4E5867` (Muted Ink)
+  - CTA dùng gradient xanh dương, chữ trắng.
 
 ---
 
@@ -44,10 +42,10 @@ Hệ thống thiết kế giao diện thương hiệu cho **CÔNG TY TNHH TỔ C
 - **Công nghệ:** `@react-three/fiber` & `@react-three/drei` trên nền `three.js`.
 - **Mô phỏng vật lý:**
   - Bung tỏa hình cầu 3D đồng đều (Archimedes/Fibonacci sphere projection).
-  - Trọng lực thực tế ($g \approx 0.42$) kéo tia sáng rơi xuống như rèm liễu vàng rực rỡ (kamuro / golden willow).
+  - Trọng lực thực tế ($g \approx 0.42$) kéo tia sáng rơi tự nhiên sau khi bung tỏa.
   - Lực cản không khí ($drag = 0.28$) giảm tốc độ tỏa nở tự nhiên.
   - Hiệu ứng nhấp nháy lấp lánh (sparkle twinkle) theo chu kỳ sóng sin.
-  - Hạt bụi vàng lơ lửng (`Sparkles`) trôi nhẹ nhàng trong không gian.
+  - Hạt sáng xanh dương và trắng (`Sparkles`) trôi nhẹ nhàng trong không gian.
 - **Tối ưu Production:** Bắt buộc dynamic import `dynamic(() => import('@/components/Fireworks3D'), { ssr: false })` không làm gián đoạn SSR và hoạt động mượt mà trên môi trường Linux VPS `standalone`.
 
 ---
@@ -60,3 +58,10 @@ Hệ thống thiết kế giao diện thương hiệu cho **CÔNG TY TNHH TỔ C
   - *Nhận Báo Giá:* Cuộn mượt xuống Form và tự động chọn chính xác sản phẩm đó trong dropdown mà không cần tải lại trang.
 - **Hồ Sơ Pháp Lý Minh Bạch:** Hiển thị rõ MST `0402356447`, Giám đốc Bùi Thị Lý, Hội viên YBA Danang và 2 địa chỉ kho bãi thực tế, tạo dựng lòng tin tối đa.
 - **Form Đặt Hàng Trực Tuyến:** Tối giản 4 trường thiết yếu, phản hồi tức thì với nút kết nối Hotline & Zalo 24/7.
+
+## 5. Hệ thống đổ bóng và vùng hiển thị
+
+- Dùng `--shadow-card` cho thẻ nội dung thông thường và `--shadow-card-raised` cho trạng thái hover/được chọn; giữ độ phủ bóng rõ ở cả hai cạnh bên, không chỉ phía dưới.
+- Dùng `--shadow-panel` cho ảnh lớn, hộp thoại và bảng nội dung; `--shadow-feature` chỉ dành cho khối nổi bật như ảnh hero.
+- Các lớp hiệu ứng cuộn không giữ `clip-path` sau khi kết thúc, để bóng của phần tử và nội dung con không bị cắt.
+- Giữ lề ngoài mobile đồng nhất 8px; tránh cộng thêm padding ngang lồng nhau ở lưới thẻ. Bóng thẻ được phép lan trong khoảng lề này.

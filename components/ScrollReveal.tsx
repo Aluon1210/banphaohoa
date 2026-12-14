@@ -5,71 +5,105 @@ import { useEffect } from "react";
 export function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
-    const revealTimers = new Set<number>();
-    let observer: IntersectionObserver | undefined;
-    let mutationObserver: MutationObserver | undefined;
-
+    const revealedElements = new WeakSet<HTMLElement>();
+    const revealAnimations = new Set<Animation>();
     const revealElement = (element: HTMLElement) => {
-      if (element.classList.contains("is-revealed")) return;
+      if (revealedElements.has(element)) return;
+      revealedElements.add(element);
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (element.dataset.revealSequence === "image" && !reducedMotion.matches) {
-        element.classList.add("is-visible");
-        const timer = window.setTimeout(() => {
-          element.classList.add("is-revealed");
-          revealTimers.delete(timer);
-        }, 320);
-        revealTimers.add(timer);
-      } else {
-        element.classList.add("is-revealed");
-      }
-      observer?.unobserve(element);
-    };
-
-    // This layout client component hydrates before streamed page components.
-    // Defer DOM-only reveal classes so React hydrates the page unchanged first.
-    const initialize = () => {
-      root.dataset.revealReady = "true";
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            revealElement(entry.target as HTMLElement);
-          });
-        },
-        { threshold: 0.16, rootMargin: "0px 0px -12% 0px" }
-      );
-
-      const observeElements = () => {
-        document.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((element) => {
-          if (element.classList.contains("is-revealed")) return;
-
-          observer?.observe(element);
-
-          // Reveal elements already inside the viewport immediately. This also
-          // protects streamed pages and browsers where IO callbacks are delayed.
-          const rect = element.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < window.innerHeight) {
-            revealElement(element);
-          }
-        });
+      const style = window.getComputedStyle(element);
+      const isSequenceImage = element.dataset.revealSequence === "image";
+      const finalClipPath =
+        element.closest(".intro-section, .product-page") ? "none" : "inset(0 0 0 0)";
+      const makeAnimation = (
+        keyframes: Keyframe[],
+        options: KeyframeAnimationOptions
+      ) => {
+        const animation = element.animate(keyframes, { ...options, fill: "forwards" });
+        revealAnimations.add(animation);
+        animation.onfinish = () => revealAnimations.delete(animation);
       };
 
-      observeElements();
+      if (isSequenceImage) {
+        makeAnimation(
+          [
+            { opacity: style.opacity, transform: style.transform, offset: 0 },
+            { opacity: "1", transform: style.transform, offset: 0.52 },
+            { opacity: "1", transform: "translate3d(0, 0, 0)", offset: 1 },
+          ],
+          {
+            duration: 1080,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          }
+        );
+        return;
+      }
 
-      mutationObserver = new MutationObserver(observeElements);
-      mutationObserver.observe(document.body, { childList: true, subtree: true });
+      makeAnimation(
+        [{ opacity: style.opacity }, { opacity: "1" }],
+        {
+          duration: 820,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        }
+      );
+      makeAnimation(
+        [
+          {
+            transform: style.transform,
+            clipPath: style.clipPath,
+            filter: style.filter,
+          },
+          {
+            transform: "translate3d(0, 0, 0)",
+            clipPath: finalClipPath,
+            filter: "blur(0)",
+          },
+        ],
+        {
+          duration: 980,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        }
+      );
     };
 
-    const initializeTimer = window.setTimeout(initialize, 500);
+    root.dataset.revealReady = "true";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const element = entry.target as HTMLElement;
+          revealElement(element);
+          observer.unobserve(element);
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -12% 0px" }
+    );
+
+    const observeElements = () => {
+      document.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach((element) => {
+        if (revealedElements.has(element)) return;
+
+        observer.observe(element);
+
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          revealElement(element);
+          observer.unobserve(element);
+        }
+      });
+    };
+
+    observeElements();
+
+    const mutationObserver = new MutationObserver(observeElements);
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      window.clearTimeout(initializeTimer);
-      observer?.disconnect();
+      observer.disconnect();
       mutationObserver?.disconnect();
-      revealTimers.forEach(window.clearTimeout);
-      revealTimers.clear();
+      revealAnimations.forEach((animation) => animation.cancel());
+      revealAnimations.clear();
       delete root.dataset.revealReady;
     };
   }, []);

@@ -20,15 +20,9 @@ export function QuoteButton({
         new CustomEvent("salagarden-select-product", { detail: slug }),
       );
 
-      const target = document.getElementById("bao-gia");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-
-      // Update URL search param cleanly
       const url = new URL(window.location.href);
       url.searchParams.set("san-pham", slug);
-      url.hash = "bao-gia";
+      url.hash = "khung-bao-gia";
       window.history.pushState({}, "", url.toString());
     }
   };
@@ -36,7 +30,7 @@ export function QuoteButton({
   return (
     <a
       className={className}
-      href={`/?san-pham=${encodeURIComponent(slug)}#bao-gia`}
+      href={`/?san-pham=${encodeURIComponent(slug)}#khung-bao-gia`}
       onClick={handleClick}
     >
       {children}

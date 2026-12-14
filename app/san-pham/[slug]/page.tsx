@@ -80,7 +80,7 @@ async function ProductContent({ params }: ProductPageProps) {
 
         {/* KHỐI THÔNG TIN CHÍNH (GRID 2 CỘT 5/7) */}
         <section className="product-detail page-wrap">
-          {/* Cột trái: Khung trưng bày aspect-square nền #970019 viền #D9B45B + Badge + 3 Ô cam kết */}
+          {/* Cột trái: Khung trưng bày sản phẩm, badge và 3 ô cam kết */}
           <div className="product-display" data-scroll-reveal="clip-left">
             <ProductGallery item={product} service={isService} />
             <ProductTrustMarks service={isService} />

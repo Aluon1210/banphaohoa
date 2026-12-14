@@ -1,35 +1,35 @@
-import Image, { type StaticImageData } from "next/image";
-import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin, Phone } from "lucide-react";
-import { company, stores } from "@/data/salagardenData";
-import productDisplay from "@/public/images/pdf-p1-2.png";
+﻿import Image, { type StaticImageData } from "next/image";
+import { ArrowUpRight, BadgeCheck, MapPin, Phone } from "lucide-react";
+import { company, stores, vipProductImages } from "@/data/salagardenData";
 import daNangStorefront from "@/public/media/danang/danang-3.jpg";
 import hueStorefront from "@/public/media/hue/hue-2.jpg";
 import "./HomeHero.css";
+import { FireworksLayer } from "./FireworksLayer";
 
 const storefronts: Record<string, { image: StaticImageData; position: string }> = {
   Huế: { image: hueStorefront, position: "50% 57%" },
   "Đà Nẵng": { image: daNangStorefront, position: "68% 50%" },
 };
 
+const featuredVipProducts = [100, 75, 50] as const;
+
 export function HomeHero() {
   return (
     <section id="trang-chu" aria-labelledby="home-hero-title">
       <div className="home-hero-stage">
+        <FireworksLayer />
         <div className="page-wrap home-hero-layout">
           <div className="home-hero-copy">
+            <div className="home-hero-badge">★ &nbsp; Pháo hoa Bộ Quốc Phòng <span>│ Z121</span></div>
             <h1 id="home-hero-title" className="home-hero-title">
-              Pháo hoa Z121{" "}
-              <span>Rực rỡ ngày vui.</span>
+              PHÁO HOA BQP Z121 CHÍNH HÃNG
+              <span>RỰC RỠ SẮC XUÂN</span>
             </h1>
             <p className="home-hero-intro">
-              Pháo hoa chính hãng Bộ Quốc phòng cho dịp sum họp, khai trương và sự kiện.
-              Tư vấn trình diễn tại Huế và Đà Nẵng.
+              Đầy đủ hóa đơn, chứng từ. Đồng hành cùng bạn thắp sáng những khoảnh khắc sum vầy và đón Tết trọn niềm vui.
             </p>
+            <div className="home-hero-benefits"><span>✦ Chính hãng Z121</span><span>✦ An toàn sử dụng</span><span>✦ Tư vấn tận nơi</span></div>
             <div className="home-hero-actions">
-              <a className="home-hero-primary" href="#san-pham">
-                Xem sản phẩm &amp; giá
-                <ArrowRight aria-hidden="true" size={18} />
-              </a>
               <a className="home-hero-secondary" href="#bao-gia">
                 Nhận tư vấn
                 <ArrowUpRight aria-hidden="true" size={17} />
@@ -52,7 +52,7 @@ export function HomeHero() {
               const storefront = storefronts[store.city];
 
               return (
-                <a className="home-hero-store-link" href={store.mapLink} key={store.number}>
+                <a className="home-hero-store-link" data-store={store.slug} href={store.mapLink} key={store.number}>
                   <div className="home-hero-store-photo">
                     <Image
                       alt={`Mặt tiền ${store.name} tại ${store.city}`}
@@ -79,16 +79,23 @@ export function HomeHero() {
           </div>
 
           <div className="home-hero-display">
-            <Image
-              alt="Các mẫu pháo hoa Z121 được trưng bày trên bục xanh"
-              className="home-hero-image"
-              fill
-              sizes="(max-width: 460px) calc(100vw - 28px), 432px"
-              src={productDisplay}
-            />
+            {featuredVipProducts.map((size) => (
+              <figure className="home-hero-product" key={size}>
+                <div className="home-hero-product-image">
+                  <Image
+                    alt={`Bao bì đỏ của Giàn Phun Viên VIP ${size}`}
+                    fill
+                    sizes="(max-width: 460px) calc((100vw - 62px) / 3), 134px"
+                    src={vipProductImages[size]}
+                  />
+                </div>
+                <figcaption>VIP {size}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
 }
+

@@ -58,7 +58,7 @@ export function ProductControls({ slug, service = false }: ProductControlsProps)
           <ShoppingBag aria-hidden="true" size={17} />
           {service ? "Nhận Tư Vấn Phương Án" : "Đặt Mua Ngay"}
         </a>
-        <a className="button button-gold" href={`tel:${company.phoneLink}`}>
+        <a className="button button-accent" href={`tel:${company.phoneLink}`}>
           <Phone aria-hidden="true" size={17} />
           Gọi Tư Vấn: {company.phone}
         </a>

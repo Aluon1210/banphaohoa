@@ -179,6 +179,15 @@ button.catalog-photo {
   object-fit: cover;
 }
 
+.catalog-card:not([data-category="service"]) .catalog-photo {
+  background: var(--product-photo-surface);
+}
+
+.catalog-card:not([data-category="service"]) .catalog-photo img {
+  padding: 0;
+  object-fit: contain;
+}
+
 .catalog-product-video {
   position: absolute;
   inset: 0;
@@ -266,30 +275,27 @@ button.catalog-photo {
   display: flex;
   min-width: 0;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
   padding: 16px 18px 12px;
+  text-align: center;
 }
 
 .catalog-card-title h3 {
   margin: 0;
+  max-width: 100%;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.35;
-}
-
-.catalog-card-title svg {
-  flex: none;
-  margin-block-start: 2px;
-  color: var(--crimson);
+  overflow-wrap: anywhere;
 }
 
 .catalog-card-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px 12px;
   margin-inline: 18px;
   padding-block: 11px 13px;
@@ -416,15 +422,13 @@ button.catalog-photo {
   }
 
   .catalog-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .catalog-card-link-wrap {
-    grid-template-columns: minmax(100px, 35%) 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
+    grid-template-columns: 1fr;
+    padding: 10px 0 0;
   }
 
   .catalog-photo {
@@ -436,24 +440,118 @@ button.catalog-photo {
   }
 
   .catalog-card-title {
-    padding: 0 3px 0 0;
+    padding: 12px 12px 8px;
   }
 
   .catalog-card-title h3 {
+    min-width: 0;
     font-size: 15px;
+    font-weight: 750;
   }
 
   .catalog-card-footer {
-    margin-inline: 10px;
-    padding: 6px 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    margin-inline: 0;
+    padding: 4px 8px 10px;
+    border-top: 0;
   }
 
   .catalog-prices {
-    padding-inline-start: 3px;
+    justify-items: center;
+    padding-inline: 0;
+    text-align: center;
   }
 
   .catalog-price {
     font-size: 16px;
   }
 
+}
+
+@media (max-width: 600px) {
+  .catalog-heading p {
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-toolbar {
+    align-items: stretch;
+  }
+
+  .catalog-filters {
+    gap: 6px;
+  }
+
+  .catalog-filter,
+  .catalog-price-toggle {
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-price-toggle {
+    justify-content: center;
+  }
+
+  .catalog-price-entry dt {
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-price-entry dd {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .catalog-card-title h3 {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-prices del {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .catalog-price {
+    font-size: 18px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-quote {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 769px) {
+  .catalog-card-title {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .catalog-card-footer {
+    justify-content: flex-start;
+    border-top: 0;
+  }
 }
