@@ -69,8 +69,28 @@ hoặc Git.
 và `ZALO_CHAT_ID` trong môi trường runtime hoặc `.env.local` khi phát triển.
 Không đưa token vào mã nguồn hoặc Git. Nếu website chạy trên VPS, cần khai báo
 hai biến này trên VPS và khởi động lại ứng dụng sau khi đổi cấu hình.
+Với Docker Compose, tạo `.env.local` trên máy chủ; Compose truyền các biến trong
+file này vào container. Sau khi thay đổi file, chạy
+`docker compose up -d --force-recreate` để tạo lại container và nạp cấu hình mới.
+File môi trường không được đưa vào Docker image.
 
-Biểu mẫu gửi email trước, sau đó gửi thông báo Zalo. Nếu Zalo chưa cấu hình hoặc
-gửi thất bại, email vẫn được gửi và website sẽ báo rõ tình trạng gửi Zalo để
-tránh khách gửi lại yêu cầu chỉ vì thông báo bot lỗi. Tin nhắn được gửi theo API
-`sendMessage` của Zalo Bot.
+Biểu mẫu gửi email trước, sau đó gửi thông báo Zalo bằng API `sendMessage` của
+Zalo Bot. Nếu Zalo chưa cấu hình hoặc gửi thất bại, email vẫn được gửi và khách
+không nhận thông báo lỗi Zalo.
+
+Để gửi đến nhiều nhân viên, liệt kê email và chat ID cách nhau bằng dấu phẩy
+trong `.env.local`. Một bot token được dùng cho tất cả chat ID; mỗi người cần
+có chat ID hợp lệ và có thể nhận tin nhắn từ bot. Ví dụ:
+
+```dotenv
+QUOTE_EMAIL_TO=nhanvien1@example.com,nhanvien2@example.com
+ZALO_BOT_TOKEN=token-cua-bot
+ZALO_CHAT_ID=chat-id-1,chat-id-2
+```
+
+Có thể chỉ khai báo một email hoặc một chat ID như trước. Khi một chat ID gửi
+thất bại, hệ thống vẫn thử gửi đến các chat ID còn lại. Lỗi cấu hình, kết nối
+hoặc mã lỗi API được ghi vào log máy chủ, không ghi token hay chat ID. Với Docker
+Compose, xem log bằng `docker compose logs --tail=100 banphaohoa` sau khi gửi
+một yêu cầu thử. Số thứ tự người nhận trong log tương ứng với thứ tự chat ID
+không trùng lặp trong `ZALO_CHAT_ID`.

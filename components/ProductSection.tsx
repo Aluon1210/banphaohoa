@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, ReceiptText, X } from "lucide-react";
@@ -32,13 +32,47 @@ export function ProductSection() {
   const [preview, setPreview] = useState<{ slug: string; status: PreviewStatus } | null>(null);
   const [videoProduct, setVideoProduct] = useState<(typeof products)[number] | null>(null);
   const videoDialog = useRef<HTMLDialogElement>(null);
+  const previewVideos = useRef(new Map<string, HTMLVideoElement>());
+  const preloadStarted = useRef(false);
   const visibleProducts = products.filter(
     (product) =>
       activeCategory === "all" || (product.productType ?? product.category) === activeCategory,
   );
 
+  useEffect(() => {
+    function preloadProductVideos() {
+      if (preloadStarted.current) return;
+      preloadStarted.current = true;
+
+      for (const product of products) {
+        const video = previewVideos.current.get(product.slug);
+        if (!video) continue;
+
+        video.preload = "auto";
+        video.load();
+      }
+    }
+
+    if (document.readyState === "complete") {
+      preloadProductVideos();
+      return;
+    }
+
+    window.addEventListener("load", preloadProductVideos, { once: true });
+    return () => window.removeEventListener("load", preloadProductVideos);
+  }, []);
+
   function updatePreview(slug: string, status: PreviewStatus) {
     setPreview((current) => current?.slug === slug ? { slug, status } : current);
+  }
+
+  function startPreview(slug: string) {
+    const video = previewVideos.current.get(slug);
+    if (!video) return;
+
+    const ready = video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA;
+    setPreview({ slug, status: ready ? "playing" : "loading" });
+    void video.play().catch(() => updatePreview(slug, "unavailable"));
   }
 
   return (
@@ -89,7 +123,7 @@ export function ProductSection() {
           Hiển thị {visibleProducts.length} mục
         </p>
         <div className="catalog-grid">
-          {visibleProducts.map((product) => {
+          {products.map((product) => {
             const titleId = `catalog-${product.slug}`;
             const previewStatus = preview?.slug === product.slug ? preview.status : null;
             const photo = (
@@ -103,56 +137,77 @@ export function ProductSection() {
             );
 
             return (
-              <article className="catalog-card" data-category={product.category} key={product.slug}>
+              <article
+                className="catalog-card"
+                data-category={product.category}
+                hidden={!visibleProducts.includes(product)}
+                key={product.slug}
+              >
                 <div className="catalog-card-link-wrap">
-                  {product.video ? (
+                  <Link
+                    aria-label={`Xem chi tiết ${product.name}`}
+                    className="catalog-photo"
+                    href={`/san-pham/${product.slug}`}
+                    onPointerEnter={(event) => {
+                      if (!product.video) return;
+                      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+
+                      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                      if (reducedMotion) {
+                        setPreview({ slug: product.slug, status: "manual" });
+                        return;
+                      }
+
+                      startPreview(product.slug);
+                    }}
+                    onPointerLeave={() => {
+                      previewVideos.current.get(product.slug)?.pause();
+                      setPreview(null);
+                    }}
+                  >
+                    {photo}
+                    {product.video && (
+                      <video
+                        aria-hidden="true"
+                        className="catalog-product-video"
+                        data-playing={previewStatus === "playing"}
+                        loop
+                        muted
+                        onError={() => updatePreview(product.slug, "unavailable")}
+                        onPlaying={() => updatePreview(product.slug, "playing")}
+                        playsInline
+                        preload="none"
+                        ref={(video) => {
+                          if (video) {
+                            previewVideos.current.set(product.slug, video);
+                          } else {
+                            previewVideos.current.delete(product.slug);
+                          }
+                        }}
+                        src={product.video}
+                      />
+                    )}
+                    {product.video && previewStatus && previewStatus !== "playing" && (
+                      <span aria-hidden="true" className="catalog-preview-status">
+                        {previewLabels[previewStatus]}
+                      </span>
+                    )}
+                  </Link>
+                  {product.video && (
                     <button
                       aria-haspopup="dialog"
                       aria-label={`Mở video ${product.name}`}
-                      className="catalog-photo"
+                      className="catalog-video-button"
                       onClick={() => {
+                        previewVideos.current.get(product.slug)?.pause();
                         setPreview(null);
                         setVideoProduct(product);
                         videoDialog.current?.showModal();
                       }}
-                      onPointerEnter={(event) => {
-                        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-
-                        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                        setPreview({ slug: product.slug, status: reducedMotion ? "manual" : "loading" });
-                      }}
-                      onPointerLeave={() => setPreview(null)}
                       type="button"
                     >
-                      {photo}
-                      {(previewStatus === "loading" || previewStatus === "playing") && (
-                        <video
-                          aria-hidden="true"
-                          autoPlay
-                          className="catalog-product-video"
-                          data-playing={previewStatus === "playing"}
-                          loop
-                          muted
-                          onError={() => updatePreview(product.slug, "unavailable")}
-                          onPlaying={() => updatePreview(product.slug, "playing")}
-                          playsInline
-                          src={product.video}
-                        />
-                      )}
-                      {previewStatus && previewStatus !== "playing" && (
-                        <span aria-hidden="true" className="catalog-preview-status">
-                          {previewLabels[previewStatus]}
-                        </span>
-                      )}
+                      Xem video
                     </button>
-                  ) : (
-                    <Link
-                      aria-label={`Xem chi tiết ${product.name}`}
-                      className="catalog-photo"
-                      href={`/san-pham/${product.slug}`}
-                    >
-                      {photo}
-                    </Link>
                   )}
                   <Link
                     aria-labelledby={titleId}

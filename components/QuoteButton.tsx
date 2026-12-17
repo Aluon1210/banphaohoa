@@ -17,12 +17,12 @@ export function QuoteButton({
     // Dispatch event to QuoteForm
     if (typeof window !== "undefined") {
       window.dispatchEvent(
-        new CustomEvent("salagarden-select-product", { detail: slug }),
+        new CustomEvent("salagarden-select-product", { detail: { slug, target: "bao-gia-danh-muc" } }),
       );
 
       const url = new URL(window.location.href);
       url.searchParams.set("san-pham", slug);
-      url.hash = "khung-bao-gia";
+      url.hash = "bao-gia-danh-muc";
       window.history.pushState({}, "", url.toString());
     }
   };
@@ -30,7 +30,7 @@ export function QuoteButton({
   return (
     <a
       className={className}
-      href={`/?san-pham=${encodeURIComponent(slug)}#khung-bao-gia`}
+      href={`/?san-pham=${encodeURIComponent(slug)}#bao-gia-danh-muc`}
       onClick={handleClick}
     >
       {children}

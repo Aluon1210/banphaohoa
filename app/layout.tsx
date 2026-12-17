@@ -8,12 +8,11 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { stores } from "@/data/salagardenData";
 import "./globals.css";
 
-const siteTitle =
-  "Cửa hàng Pháo hoa Số 50 – 405 Lê Văn Hiến, Đà Nẵng & Số 3 – CM2-22 Lê Đức Anh, Huế";
-const siteDescription = `Phân phối pháo hoa Z121 chính hãng, sản xuất bởi Bộ Quốc Phòng, đầy đủ hóa đơn, chứng từ. ${[...stores]
+const siteTitle = "Cửa hàng Pháo hoa Z121 - phân phối bởi Bộ Quốc Phòng";
+const siteDescription = [...stores]
   .reverse()
-  .map((store) => `${store.name}: ${store.address}.`)
-  .join(" ")}`;
+  .map((store) => `Cơ sở ${store.city.replace(/^Thành phố\s+/i, "")}\nĐịa chỉ: ${store.address}`)
+  .join("\n");
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -21,8 +20,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "http";
   return {
     metadataBase: new URL(`${protocol}://${host}`),
-    openGraph: { images: [{ url: "/anhbia.jpg", alt: "Pháo hoa Z121" }] },
-    twitter: { card: "summary_large_image", images: ["/anhbia.jpg"] },
+    openGraph: {
+      title: siteTitle,
+      description: siteDescription,
+      images: [{ url: "/anhbia.jpg", alt: "Pháo hoa Z121" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteTitle,
+      description: siteDescription,
+      images: ["/anhbia.jpg"],
+    },
     title: {
       default: siteTitle,
       template: "%s | Cửa hàng Pháo hoa Z121",

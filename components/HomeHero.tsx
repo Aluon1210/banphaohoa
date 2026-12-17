@@ -7,8 +7,8 @@ import "./HomeHero.css";
 import { FireworksLayer } from "./FireworksLayer";
 
 const storefronts: Record<string, { image: StaticImageData; position: string }> = {
-  Huế: { image: hueStorefront, position: "50% 57%" },
-  "Đà Nẵng": { image: daNangStorefront, position: "68% 50%" },
+  "Thành phố Huế": { image: hueStorefront, position: "50% 57%" },
+  "Thành phố Đà Nẵng": { image: daNangStorefront, position: "68% 50%" },
 };
 
 const featuredVipProducts = [100, 75, 50] as const;

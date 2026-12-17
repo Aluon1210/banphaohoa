@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { emailRecipients, sendZaloNotification } from "@/lib/notifications";
 
 function cleanText(value: unknown, maxLength: number) {
   return typeof value === "string"
@@ -13,37 +14,6 @@ function escapeHtml(value: string) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-async function sendZaloNotification(message: string) {
-  const { ZALO_BOT_TOKEN, ZALO_CHAT_ID } = process.env;
-
-  if (!ZALO_BOT_TOKEN || !ZALO_CHAT_ID) {
-    console.error("Zalo Bot quote notification configuration is incomplete.");
-    return false;
-  }
-
-  const response = await fetch(
-    `https://bot-api.zaloplatforms.com/bot${ZALO_BOT_TOKEN}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: ZALO_CHAT_ID, text: message }),
-      signal: AbortSignal.timeout(10_000),
-      cache: "no-store",
-    },
-  );
-
-  if (!response.ok) {
-    throw new Error(`Zalo Bot API responded with status ${response.status}.`);
-  }
-
-  const result = (await response.json()) as { ok?: boolean };
-  if (!result.ok) {
-    throw new Error("Zalo Bot API rejected the quote notification.");
-  }
-
-  return true;
 }
 
 export async function POST(request: Request) {
@@ -62,10 +32,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, QUOTE_EMAIL_TO } =
+    const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS } =
       process.env;
+    const recipients = emailRecipients();
 
-    if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !QUOTE_EMAIL_TO) {
+    if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !recipients.length) {
       console.error("Quote email SMTP configuration is incomplete.");
       return NextResponse.json(
         { success: false, message: "Hệ thống email chưa được cấu hình đầy đủ." },
@@ -83,9 +54,9 @@ export async function POST(request: Request) {
       },
     });
 
-    await transporter.sendMail({
+    const emailResult = await transporter.sendMail({
       from: `"Báo giá BQP Pháo hoa" <${SMTP_USER}>`,
-      to: QUOTE_EMAIL_TO,
+      to: recipients,
       replyTo: undefined,
       subject: `Báo giá BQP Pháo hoa - ${name} - ${phone}`,
       text: [
@@ -106,10 +77,11 @@ export async function POST(request: Request) {
         <p><strong>Ghi chú:</strong><br>${escapeHtml(note || "Không có").replace(/\n/g, "<br>")}</p>
       `,
     });
+    if (emailResult.rejected.length) {
+      console.error(`Quote email rejected for ${emailResult.rejected.length} recipient(s).`);
+    }
 
-    let zaloSent = false;
-    try {
-      zaloSent = await sendZaloNotification(
+    await sendZaloNotification(
         [
           "YÊU CẦU BÁO GIÁ / TƯ VẤN BQP PHÁO HOA",
           "",
@@ -119,19 +91,13 @@ export async function POST(request: Request) {
           `Địa chỉ giao hàng: ${address}`,
           `Ghi chú: ${note || "Không có"}`,
         ].join("\n"),
-      );
-    } catch (error) {
-      console.error(
-        "Failed to send Zalo Bot quote notification:",
-        error instanceof Error ? error.message : "Unknown Zalo Bot error.",
-      );
-    }
+    );
 
     return NextResponse.json({
       success: true,
-      message: zaloSent
-        ? "Yêu cầu báo giá đã được gửi thành công qua email và Zalo."
-        : "Yêu cầu đã gửi qua email nhưng chưa gửi được thông báo Zalo. Vui lòng kiểm tra cấu hình bot.",
+      message: emailResult.rejected.length
+        ? "Yêu cầu đã được gửi nhưng một số nhân viên chưa nhận được email."
+        : "Yêu cầu báo giá đã được gửi thành công qua email.",
     });
   } catch (error) {
     console.error("Failed to send quote email:", error);

@@ -58,3 +58,22 @@
   cursor: wait;
   opacity: 0.72;
 }
+
+.catalog-quote-section {
+  padding: 0 0 64px;
+}
+
+.quote-panel-catalog .quote-heading {
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .quote-panel-catalog .quote-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-panel-catalog .quote-form label:last-of-type,
+  .quote-panel-catalog .quote-submit {
+    grid-column: 1 / -1;
+  }
+}

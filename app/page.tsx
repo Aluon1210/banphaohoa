@@ -54,6 +54,12 @@ export default function Home() {
 
         <ProductSection />
 
+        <section className="catalog-quote-section" aria-label="Liên hệ báo giá">
+          <div className="page-wrap">
+            <QuoteForm catalog />
+          </div>
+        </section>
+
         <section className="intro-section section-pad" id="gioi-thieu">
           <div className="page-wrap intro-layout">
             {/* Cột trái (7 cột): Triết lý kinh doanh, năng lực kho bãi 500m2, 4 Giá trị cốt lõi */}

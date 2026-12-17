@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, Check, Info, MessageSquare, Phone } from "lucide-react";
 import { company, products } from "@/data/salagardenData";
 import "./QuoteForm.css";
 
-export function QuoteForm() {
+export function QuoteForm({ catalog = false }: { catalog?: boolean }) {
+  const instanceId = useId();
   const search = useSyncExternalStore(
     (onChange) => {
       window.addEventListener("popstate", onChange);
@@ -38,14 +39,17 @@ export function QuoteForm() {
   // Listen to in-page product selection events
   useEffect(() => {
     const handleSelectProduct = (event: Event) => {
+      if (!(event instanceof CustomEvent)) return;
+      const slug = typeof event.detail === "string" ? event.detail : event.detail?.slug;
+      const target = typeof event.detail === "string" ? "khung-bao-gia" : event.detail?.target;
       if (
-        event instanceof CustomEvent &&
-        typeof event.detail === "string" &&
-        products.some((product) => product.slug === event.detail)
+        typeof slug === "string" &&
+        products.some((product) => product.slug === slug)
       ) {
-        setSelectedProductOverride(event.detail);
-        const quotePanel = document.getElementById("khung-bao-gia");
-        if (quotePanel) {
+        setSelectedProductOverride(slug);
+        const panelId = catalog ? "bao-gia-danh-muc" : "khung-bao-gia";
+        const quotePanel = document.getElementById(panelId);
+        if (target === panelId && quotePanel) {
           quotePanel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
@@ -59,7 +63,7 @@ export function QuoteForm() {
       window.removeEventListener("salagarden-select-product", handleSelectProduct);
       window.removeEventListener("popstate", handlePopState);
     };
-  }, []);
+  }, [catalog]);
 
   const quantity = query.get("so-luong");
   const initialNote =
@@ -115,7 +119,7 @@ export function QuoteForm() {
   const currentProductObj = products.find((p) => p.slug === selectedProduct);
 
   return (
-    <div className="quote-panel" id="khung-bao-gia">
+    <div className={`quote-panel${catalog ? " quote-panel-catalog" : ""}`} id={catalog ? "bao-gia-danh-muc" : "khung-bao-gia"}>
       {submitState === "error" ? (
         <div aria-live="polite" className="quote-response" role="status">
           <span className="response-icon">
@@ -159,9 +163,9 @@ export function QuoteForm() {
       ) : (
         <>
           <div className="quote-heading">
-            <h3>Trao Đổi Nhu Cầu & Báo Giá</h3>
+            <h3>Liên hệ báo giá</h3>
           </div>
-          <form className="quote-form" id="quote-form-element" onSubmit={handleSubmit}>
+          <form className="quote-form" onSubmit={handleSubmit}>
             <label>
               <span className="quote-label-text">
                 Họ và tên <span aria-hidden="true">*</span>
@@ -242,8 +246,8 @@ export function QuoteForm() {
         </>
       )}
       <dialog
-        aria-describedby="quote-success-description"
-        aria-labelledby="quote-success-title"
+        aria-describedby={`${instanceId}-description`}
+        aria-labelledby={`${instanceId}-title`}
         className="quote-success-dialog"
         onClose={() => submitButton.current?.focus({ preventScroll: true })}
         ref={successDialog}
@@ -251,8 +255,8 @@ export function QuoteForm() {
         <span className="response-icon">
           <Check aria-hidden="true" size={24} />
         </span>
-        <h3 id="quote-success-title">Cảm ơn bạn đã gửi yêu cầu tư vấn!</h3>
-        <p className="response-copy" id="quote-success-description">
+        <h3 id={`${instanceId}-title`}>Cảm ơn bạn đã gửi yêu cầu tư vấn!</h3>
+        <p className="response-copy" id={`${instanceId}-description`}>
           Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.
         </p>
         <form method="dialog">

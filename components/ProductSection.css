@@ -135,6 +135,10 @@
   box-shadow: var(--shadow-card);
 }
 
+.catalog-card[hidden] {
+  display: none;
+}
+
 .catalog-card:focus-within {
   box-shadow: var(--shadow-card-raised);
 }
@@ -171,6 +175,27 @@
 button.catalog-photo {
   padding: 0;
   border: 0;
+  cursor: pointer;
+}
+
+.catalog-card-link-wrap {
+  position: relative;
+}
+
+.catalog-video-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 999px;
+  background: rgb(24 33 51 / 88%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
 }
 
